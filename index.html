@@ -724,6 +724,13 @@ button.ic:hover{border-color:var(--navy)}
 .bar2 svg{width:14px;height:14px}
 #empId::placeholder{font-size:13.5px;letter-spacing:-.2px}
 @media (max-width:440px){.login #empId::placeholder{font-size:11px;letter-spacing:-.5px}.login #empId{padding-left:10px!important;padding-right:6px!important}}
+/* 모바일: 이달의 주요 이슈 제목을 위 줄로, 항목은 아래 줄 전체 폭 */
+@media (max-width:640px){
+  .issue-strip{flex-wrap:wrap;row-gap:6px;padding:8px 0 10px}
+  .issue-strip .is-lab{font-size:12.5px!important;padding:4px 10px!important;gap:4px}
+  .issue-strip .is-lab svg{width:12px!important;height:12px!important}
+  .issue-strip .is-items{flex:1 0 100%;min-width:0}
+}
 </style>
 </head>
 <body>
