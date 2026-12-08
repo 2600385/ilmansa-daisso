@@ -1813,7 +1813,7 @@ document.addEventListener('submit',async function(e){
       var keepOn=checked('keep'),asAdmin=checked('asAdmin');
       S.busy=true;S.loginErr='';render();
       try{var uid=await api.signIn(emp,pw,keepOn,asAdmin);await afterLogin(uid);track('login',null);}
-      catch(err){S.loginErr=err&&err.code==='bad'?'등록되지 않은 사번이나 사무소명이에요. 담당 CM에게 문의해 주세요.':'지금 서버가 잠시 멈춰 있어요. 담당 CM에게 알려주세요.';S.uid=null;}
+      catch(err){S.loginErr=err&&err.code==='bad'?'등록되지 않은 사번이나 사무소명이에요. 이혜선 CM에게 문의해 주세요.':'지금 서버가 잠시 멈춰 있어요. 이혜선 CM에게 알려주세요.';S.uid=null;}
       S.busy=false;render();return;
     }
     if(f.id==='reqForm'){
