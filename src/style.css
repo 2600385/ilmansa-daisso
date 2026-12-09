@@ -771,7 +771,7 @@ button.ic:hover{border-color:var(--navy)}
 .inst-top h2{margin:0}
 .inst-x{border:0;background:none;font-size:22px;color:#9AA5B5;cursor:pointer;line-height:1;padding:4px}
 .inst-x:hover{color:var(--navy)}
-.inst-hero{display:flex;align-items:center;gap:20px;padding:18px 22px;border-radius:16px;background:#DCE5F2;border:1px solid #C9D6EA;margin-bottom:6px}
+.inst-hero{display:flex;align-items:center;gap:20px;padding:18px 22px;border-radius:16px;background:#FFF6DD;border:1px solid #F3E3A6;margin-bottom:6px}
 .inst-app{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
 .inst-app b{font-size:13px;color:var(--navy)}
 .inst-ico{width:76px;height:76px;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(46,74,120,.28);border:2px solid #FFFFFF;display:block}
@@ -780,3 +780,12 @@ button.ic:hover{border-color:var(--navy)}
 .inst-hero p b{color:var(--navy)}
 .inst-m .tip{background:#F4F6FA;color:#8A97AB}
 @media (max-width:480px){.inst-hero{padding:14px;gap:14px}.inst-ico{width:60px;height:60px;border-radius:14px}.inst-hero p{font-size:13.5px}}
+
+/* 오른쪽 아래 세트: 같은 폭·같은 점선, 바구니가 더 높게 */
+.bk-dock{width:340px}
+.bk-dock .dock-app,.bk-dock .bk-pill{width:100%;box-sizing:border-box;border-style:dashed;justify-content:flex-start}
+.bk-dock .dock-app{border:1px dashed #C9D3E3;padding:6px 14px 6px 8px}
+.bk-dock .bk-pill{padding:15px 18px;font-size:13.5px}
+.bk-dock .bk-pill b{font-size:14.5px}
+.bk-dock.solo{width:340px}
+@media (max-width:640px){.bk-dock,.bk-dock.solo{width:auto}.bk-dock .dock-app,.bk-dock .bk-pill{width:auto}}
