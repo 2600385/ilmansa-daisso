@@ -792,3 +792,4 @@ button.ic:hover{border-color:var(--navy)}
 
 .bk-dock .bk-pill b,.bk-dock .bk-pill span,.bk-dock .dock-app b,.bk-dock .dock-app span{white-space:nowrap}
 .bk-dock .bk-pill span,.bk-dock .dock-app span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.office-note{margin:-6px 0 16px;font-size:12.5px;color:#9AA5B5;text-align:center}
