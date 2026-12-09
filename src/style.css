@@ -757,8 +757,18 @@ button.ic:hover{border-color:var(--navy)}
 .qk .mine{border-color:#C9BDF5;background:#F6F4FF;color:#5B4BC4}.qk .mine.on{background:#5B4BC4;border-color:#5B4BC4;color:#FFFFFF}
 .qk .n{font-weight:500;opacity:.75}
 /* 오른쪽 아래: 앱 설치 + 제안 바구니 세트 */
-.bk-dock{position:fixed;right:24px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;align-items:center}
+.bk-dock{position:fixed;right:24px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.bk-dock.solo{bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .bk-dock .bk-pill{position:static}
-.dock-app{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.95);border:1px solid #C9D3E3;color:#6B7A90;font:inherit;font-size:13px;box-shadow:0 6px 18px rgba(31,42,68,.08);cursor:pointer}
+.dock-app{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);border:1px solid rgba(201,211,227,.7);color:#8A97AB;font:inherit;font-size:12.5px;box-shadow:0 4px 12px rgba(31,42,68,.05);cursor:pointer}
+.dock-app:hover{background:rgba(255,255,255,.9)}
+.dock-ico{width:26px;height:26px;border-radius:7px}
 .dock-app b{color:#2E4A78}
 @media (max-width:640px){.qk{margin-left:0;width:100%;padding:4px 0 0}.dock-app span,.bk-dock .bk-pill span{display:none}.bk-dock{right:16px}}
+
+/* 설치 안내 팝업: 실제 아이콘 미리보기 */
+.inst-hero{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.inst-hero h2{margin:0}
+.inst-hero p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.inst-ico{flex:none;width:64px;height:64px;border-radius:15px;overflow:hidden;box-shadow:0 6px 16px rgba(31,42,68,.18)}
+.inst-ico img{width:100%;height:100%;display:block}

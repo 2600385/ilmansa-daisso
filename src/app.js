@@ -419,9 +419,10 @@ async function loadThumbs(list){
 /* 제안서: 담았을 때만 아래 막대로 나타남. ① 이름 ② 이름 … */
 function vBasketBar(){
   var n=S.basket.length,prev=S.bkLast==null?n:S.bkLast;S.bkLast=n;
-  var app=showInstall()?'<button type="button" class="dock-app" data-act="installHelp">📱 <b>휴대폰 앱 설치</b><span>필요한 자료를 모바일로 빠르게 ›</span></button>':'';
+  var app=showInstall()?'<button type="button" class="dock-app" data-act="installHelp"><img src="/icons/icon-192.png" alt="" class="dock-ico"><b>휴대폰 앱 설치</b><span>필요한 자료를 모바일로 빠르게 ›</span></button>':'';
   if(!n)return '<div class="bk-dock">'+app+'<div class="bk-pill" role="note">'+I.bag+'<b>제안 바구니</b><span>원장님께 보여드릴 자료를 담아보세요</span></div></div>';
-  var h='<div class="basket-bar'+(prev===0?' open':'')+'"><div class="wrap"><div class="bk-line">'+
+  if(app)app='<div class="bk-dock solo">'+app+'</div>';
+  var h=app+'<div class="basket-bar'+(prev===0?' open':'')+'"><div class="wrap"><div class="bk-line">'+
     '<span class="bk-title">'+I.bag+'제안 바구니 <span class="bk-cnt'+(n!==prev?' pop':'')+'">'+n+'</span></span><ol class="bk-items">';
   S.basket.forEach(function(id,i){var t=byId(id);if(!t)return;
     h+='<li class="bk-item"><span class="num">'+(i+1)+'</span><span class="nm">'+esc(cleanName(t.name))+'</span>'+
@@ -769,7 +770,7 @@ function showInstall(){try{return !(window.navigator.standalone||matchMedia('(di
 function vModal(){
   var m=S.modal;if(!m)return '';
   if(m==='install'){
-    return '<div class="modal-bg" data-act="closeModal"><div class="modal inst-m" role="dialog" aria-modal="true" aria-labelledby="inT"><h2 id="inT">📱 홈 화면에 앱처럼 추가하기</h2>'+
+    return '<div class="modal-bg" data-act="closeModal"><div class="modal inst-m" role="dialog" aria-modal="true" aria-labelledby="inT"><div class="inst-hero"><span class="inst-ico"><img src="/icons/icon-192.png" alt=""></span><div><h2 id="inT">휴대폰에 앱처럼 설치하기</h2><p>홈 화면에 이 아이콘이 생겨요 · 이름: <b>일만사 다있소</b></p></div></div>'+
       '<h3>🍎 아이폰 (Safari)</h3><ol><li>아래 <b>공유 버튼</b>(네모에서 위로 화살표)을 눌러요</li><li>아래로 내려 <b>"홈 화면에 추가"</b>를 눌러요</li><li><b>추가</b>를 누르면 완료</li></ol>'+
       '<h3>🤖 안드로이드 (Chrome)</h3><ol><li>오른쪽 위 <b>점 3개(⋮)</b> 메뉴를 눌러요</li><li><b>"앱 설치"</b> 또는 <b>"홈 화면에 추가"</b>를 눌러요</li><li><b>설치</b>를 누르면 완료</li></ol>'+
       '<p class="tip">💡 이미 추가했는데 아이콘이나 이름이 예전 그대로라면, 기존 아이콘을 지우고 다시 추가해 보세요.</p>'+
