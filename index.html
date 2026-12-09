@@ -753,10 +753,12 @@ button.ic:hover{border-color:var(--navy)}
 /* 로그인: 예시는 제목 옆에 연하게, 하단 문의 */
 .emp-ex{font-size:12px;font-weight:500;color:#BCC4D0;margin-left:6px}
 .emp-wrap{position:relative}
-.in-ex{position:absolute;top:50%;transform:translateY(-50%);margin:0;pointer-events:none;white-space:nowrap;display:none}
+.in-ex{font-size:11.5px;position:absolute;top:50%;transform:translateY(-50%);margin:0;pointer-events:none;white-space:nowrap;display:none}
 .ex-in .in-ex{display:block}.ex-in .lbl-ex{display:none}
 #empId:not(:placeholder-shown)+.in-ex{display:none!important}
 .login-help{margin:10px 0 0;text-align:center;font-size:12px;color:#B4BDCB}
+
+#empId::placeholder{font-size:14px}
 </style>
 </head>
 <body>
@@ -1522,8 +1524,9 @@ function placeEx(){
   var inp=document.getElementById('empId');if(!inp)return;var wrap=inp.parentNode,ex=wrap.querySelector('.in-ex');if(!ex)return;
   var cs=getComputedStyle(inp),c=placeEx.c||(placeEx.c=document.createElement('canvas').getContext('2d'));
   c.font=cs.fontWeight+' '+getComputedStyle(inp,'::placeholder').fontSize+' '+cs.fontFamily;
-  var left=parseFloat(cs.paddingLeft)+c.measureText(inp.placeholder).width+10;ex.style.left=left+'px';
-  var fit=left+ex.scrollWidth<=inp.clientWidth-8;wrap.closest('.fg').classList.toggle('ex-in',fit);
+  var left=parseFloat(cs.paddingLeft)+c.measureText(inp.placeholder).width+8;ex.style.left=left+'px';
+  var es=getComputedStyle(ex);c.font=es.fontWeight+' '+es.fontSize+' '+cs.fontFamily;var exW=c.measureText(ex.textContent).width;
+  var fit=left+exW<=inp.clientWidth-8;wrap.closest('.fg').classList.toggle('ex-in',fit);
 }
 window.addEventListener('resize',function(){placeEx();});
 function showInstall(){try{return !(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches);}catch(e){return true;}}
