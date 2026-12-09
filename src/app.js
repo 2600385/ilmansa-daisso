@@ -752,6 +752,15 @@ function ownTip(t){
   try{if(localStorage.getItem('daisso_own_tip')===d)return;localStorage.setItem('daisso_own_tip',d);}catch(e){}
   S.ownTip=true;clearTimeout(ownTimer);ownTimer=setTimeout(function(){S.ownTip=false;render();},5000);
 }
+/* 로그인 예시 글자를 안내 문구 바로 뒤에 붙임 (글자 폭을 재서 위치 계산) */
+function placeEx(){
+  var inp=document.getElementById('empId'),ex=inp&&inp.parentNode.querySelector('.emp-ex');if(!ex)return;
+  var cs=getComputedStyle(inp),ps=getComputedStyle(inp,'::placeholder'),c=placeEx.c||(placeEx.c=document.createElement('canvas')).getContext('2d');
+  c.font=(ps.fontWeight||cs.fontWeight)+' '+(ps.fontSize||cs.fontSize)+' '+cs.fontFamily;
+  var left=parseFloat(cs.paddingLeft)+c.measureText(inp.placeholder).width+8;
+  ex.style.left=left+'px';ex.style.display=(left+ex.offsetWidth>inp.clientWidth-6)?'none':'';
+}
+window.addEventListener('resize',function(){placeEx();});
 function showInstall(){try{var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;return !sa&&matchMedia('(pointer:coarse)').matches;}catch(e){return false;}}
 function vModal(){
   var m=S.modal;if(!m)return '';
@@ -903,6 +912,7 @@ function render(){
   if(S.modal&&keep){Object.keys(keep).forEach(function(id){var el=document.getElementById(id);if(el)el.value=keep[id];});}
   stripFx();
   syncFrames();setTimeout(syncFrames,450);
+  placeEx();
   if(fid){var el=document.getElementById(fid);if(el){el.focus();if(sel){try{el.setSelectionRange(sel[0],sel[1]);}catch(e){}}}}
 }
 
