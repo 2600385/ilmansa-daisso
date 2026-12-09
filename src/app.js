@@ -488,9 +488,9 @@ function vClinic(){
   if(!list.length){
     var mon=activeTools().filter(function(t){return t.month&&t.doctor;}).sort(function(a,b){return a.sort-b.sort;});
     if(mon.length){
-      h+='<div class="steps empty preview"><span class="pv-tag">미리보기 · 이달의 주요 이슈</span>'+mon.map(function(t,i){return '<div class="step"><span class="c">'+(i+1)+'</span><span class="lb">'+esc(cleanName(t.name))+'</span></div>';}).join('')+'</div>'+
-        '<div class="cl-empty"><b>제안 바구니가 비어 있어요</b><span>이달의 주요 이슈 '+mon.length+'개로 바로 진행하거나, 거래처에 맞는 자료를 직접 담아보세요.</span>'+
-        '<div class="cl-btns"><button type="button" class="btn btn-line" data-act="useMonth">이달의 이슈로 진행하기</button><button type="button" class="btn btn-orange" data-act="mode" data-v="prep">자료 담으러 가기</button></div></div>';
+      h+='<div class="steps empty preview"><span class="pv-tag">⚡ 빠른 제안 모드 · 빠르게 제안할 수 있는 추천 구성입니다</span>'+mon.map(function(t,i){return '<div class="step"><span class="c">'+(i+1)+'</span><span class="lb">'+esc(cleanName(t.name))+'</span></div>';}).join('')+'</div>'+
+        '<div class="cl-empty"><b>제안 바구니가 비어 있어요</b><span>이달의 주요 이슈를 포함한 추천 구성 '+mon.length+'개로 바로 진행하거나, 거래처에 맞는 자료를 직접 담아보세요.</span>'+
+        '<div class="cl-btns"><button type="button" class="btn btn-line" data-act="useMonth">⚡ 빠른 제안 모드로 진행</button><button type="button" class="btn btn-orange" data-act="mode" data-v="prep">자료 담으러 가기</button></div></div>';
     }else{
     h+='<div class="steps empty">'+[1,2,3].map(function(n){return '<div class="step"><span class="c">'+n+'</span></div>';}).join('')+'</div>'+
       '<div class="cl-empty"><b>제안 바구니가 비어 있어요</b><span>\'제안서에 담기\'를 누르면 담은 순서대로 여기에 나옵니다.</span><button type="button" class="btn btn-orange" data-act="mode" data-v="prep">자료 담으러 가기</button></div>';
