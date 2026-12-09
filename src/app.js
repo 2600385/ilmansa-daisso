@@ -193,7 +193,8 @@ function byId(id){for(var i=0;i<S.tools.length;i++){if(S.tools[i].id===id)return
 function areaLabel(id){if(id==='month')return '이달의 주요 이슈';if(id==='all')return '전체';for(var i=0;i<PLACES.length;i++){if(PLACES[i].id===id)return PLACES[i].label;}return '';}
 function inPlace(t,p){if(p==='month')return !!t.month;return p==='none'||p==='all'||t.tags.indexOf(p)>=0||(t.kind==='edu'&&p==='ref');}
 function inNeed(t,n){if(n==='mine')return !!t.owner;if(t.owner)return false;return n==='none'||n==='all'||t.kind===n;}
-function canMine(){return !!(S.myOk&&!isOfficeAcct());}
+function canMine(){return !!S.myOk;}
+function mineLbl(){return isOfficeAcct()?'우리 사무소 자료':'내 자료';}
 function kTag(t){return t.owner?'<span class="tag kk-mine">내 자료</span>':'<span class="tag kk-'+t.kind+'">'+(KLBL[t.kind]||'자료')+'</span>';}
 function say(msg){S.toast=msg;clearTimeout(toastTimer);toastTimer=setTimeout(function(){S.toast='';render();},2800);}
 function fail(e){console.error(e);say((e&&e.message)||'처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.');render();}
@@ -301,7 +302,7 @@ function vResults(){
     }).sort(function(a,b){return (q?srchScore(b,q)-srchScore(a,q)||(b.month?1:0)-(a.month?1:0):0)||a.sort-b.sort;}); /* 평소엔 관리자가 정한 순서, 검색 땐 주요 이슈 먼저 */
     var parts=[];
     if(S.favOnly)parts.push('즐겨찾기한 툴');
-    else{if(S.place!=='none')parts.push(areaLabel(S.place));if(S.need!=='none')parts.push(S.need==='all'?'전체':(S.need==='mine'?'내 자료':KLBL[S.need]||'문의처'));if(!parts.length)parts.push('검색 결과');}
+    else{if(S.place!=='none')parts.push(areaLabel(S.place));if(S.need!=='none')parts.push(S.need==='all'?'전체':(S.need==='mine'?mineLbl():KLBL[S.need]||'문의처'));if(!parts.length)parts.push('검색 결과');}
     if(parts.length===2&&parts[0]==='전체'&&parts[1]==='전체')parts=['전체'];label=esc(parts.join(' · '))+(q?' · "'+esc(S.q.trim())+'" 검색':'')+' · '+list.length+'개';
   }
   h+='<div class="list-h"><span class="muted" style="font-size:14px">'+label+'</span>'+
@@ -349,8 +350,8 @@ function vRow(t){
 /* 내 자료: 올리기 버튼 + 내 연락처 */
 function vMineHead(){
   var mc=S.contacts.filter(function(c){return c.owner===S.uid;});
-  var h='<div class="mine-head"><button type="button" class="mine-add" data-act="myNew">+ 내 자료 올리기<small>PDF·이미지·HTML·링크 · 나만 보여요</small></button>'+
-    '<button type="button" class="mine-add" data-act="myCNew">+ 내 연락처 추가<small>자주 거는 번호 · 나만 보여요</small></button></div>';
+  var h='<div class="mine-head"><button type="button" class="mine-add" data-act="myNew">+ '+mineLbl()+' 올리기<small>PDF·이미지·HTML·링크 · '+(isOfficeAcct()?'이 사무소로 로그인한 사람만 보여요':'나만 보여요')+'</small></button>'+
+    '<button type="button" class="mine-add" data-act="myCNew">+ '+(isOfficeAcct()?'사무소':'내')+' 연락처 추가<small>자주 거는 번호 · '+(isOfficeAcct()?'사무소 공유':'나만 보여요')+'</small></button></div>';
   if(mc.length)h+='<section class="cfound" style="margin:0 0 16px"><h3>'+I.phone+'내 연락처 '+mc.length+'건</h3><div class="tbl-box"><table class="ctbl" style="min-width:560px"><tbody>'+
     mc.map(function(c){var tel=String(c.tel||'');return '<tr><td style="font-weight:700">'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td class="ctel"><a href="tel:'+esc(tel.replace(/[^0-9+]/g,''))+'">'+esc(tel)+'</a></td><td style="white-space:nowrap;text-align:right"><button type="button" class="lnk-s" data-act="myCEdit" data-v="'+c.id+'">수정</button> <button type="button" class="lnk-s" data-act="delAsk" data-v="contact:'+c.id+'">삭제</button></td></tr>';}).join('')+'</tbody></table></div></section>';
   return h;
@@ -825,7 +826,7 @@ function vModal(){
       '<div class="fg full"><label class="lb" for="myUrl">또는 링크</label><input id="myUrl" class="field" value="'+esc(mv.url)+'" placeholder="https://"></div>'+
       '<div class="fg full"><label class="lb" for="myDesc">한 줄 설명 (선택)</label><input id="myDesc" class="field" value="'+esc(mv.desc)+'" placeholder="언제 쓰는 자료인지"></div>'+
       '<div class="fg full"><label class="chk"><input id="myDoc" type="checkbox"'+(mv.doctor?' checked':'')+'> 원장님께 보여드려도 돼요 (제안서에 담기 가능)</label></div>'+
-      '<div class="fg full"><div class="mine-note">✏️ 내 자료는 나만 볼 수 있어요. 다만 관리자는 자료 이름과 사용 횟수를 볼 수 있고, 좋은 자료는 공식 자료로 올려 함께 쓸 수 있어요.</div></div></div>');
+      '<div class="fg full"><div class="mine-note">'+(isOfficeAcct()?'✏️ 사무소 자료는 이 사무소명으로 로그인한 사람 모두가 보고 고칠 수 있어요. 개인 정보는 넣지 마세요. 관리자는':'✏️ 내 자료는 나만 볼 수 있어요. 다만 관리자는')+' 자료 이름과 사용 횟수를 볼 수 있고, 좋은 자료는 공식 자료로 올려 함께 쓸 수 있어요.</div></div></div>');
   }
   if(m==='script'){
     var sc=S.edit?S.scripts.filter(function(x){return x.id===S.edit;})[0]:null;
