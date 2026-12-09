@@ -798,13 +798,16 @@ button.ic:hover{border-color:var(--navy)}
 @media (max-width:480px){.inst-hero{padding:14px;gap:14px}.inst-ico{width:60px;height:60px;border-radius:14px}.inst-hero p{font-size:13.5px}}
 
 /* 오른쪽 아래 세트: 같은 폭·같은 점선, 바구니가 더 높게 */
-.bk-dock{width:340px}
+.bk-dock{width:380px}
 .bk-dock .dock-app,.bk-dock .bk-pill{width:100%;box-sizing:border-box;border-style:dashed;justify-content:flex-start}
 .bk-dock .dock-app{border:1px dashed #C9D3E3;padding:6px 14px 6px 8px}
 .bk-dock .bk-pill{padding:15px 18px;font-size:13.5px}
 .bk-dock .bk-pill b{font-size:14.5px}
-.bk-dock.solo{width:340px}
+.bk-dock.solo{width:380px}
 @media (max-width:640px){.bk-dock,.bk-dock.solo{width:auto}.bk-dock .dock-app,.bk-dock .bk-pill{width:auto}}
+
+.bk-dock .bk-pill b,.bk-dock .bk-pill span,.bk-dock .dock-app b,.bk-dock .dock-app span{white-space:nowrap}
+.bk-dock .bk-pill span,.bk-dock .dock-app span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 </style>
 </head>
 <body>
