@@ -712,8 +712,6 @@ button.ic:hover{border-color:var(--navy)}
 .sdet-r{grid-template-columns:28px minmax(0,1.4fr) 1fr 150px}
 @media (max-width:900px){.k3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .bar2 svg{width:14px;height:14px}
-#empId::placeholder{font-size:13.5px;letter-spacing:-.2px}
-@media (max-width:440px){.login #empId::placeholder{font-size:11px;letter-spacing:-.5px}.login #empId{padding-left:10px!important;padding-right:6px!important}}
 /* 모바일: 이달의 주요 이슈 제목을 위 줄로, 항목은 아래 줄 전체 폭 */
 @media (max-width:640px){
   .issue-strip{flex-wrap:wrap;row-gap:6px;padding:8px 0 10px}
@@ -742,3 +740,10 @@ button.ic:hover{border-color:var(--navy)}
 .pr-row .muted{font-size:12.5px;white-space:nowrap}
 .pr-btn{border:1px solid #8E7CF0;color:#5B4BC4;background:#FFFFFF;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 @media (max-width:640px){.mine-head{grid-template-columns:1fr}.pr-row{flex-wrap:wrap}}
+/* 로그인: 안내 + 더 연한 예시, 하단 문의 */
+.emp-wrap{position:relative}
+.emp-ex{position:absolute;top:50%;transform:translateY(-50%);left:calc(14px + 13.6em);font-size:13px;color:#C3CBD7;pointer-events:none;white-space:nowrap}
+#empId::placeholder{font-size:14px}
+#empId:not(:placeholder-shown)+.emp-ex{display:none}
+.login-help{margin:10px 0 0;text-align:center;font-size:12px;color:#B4BDCB}
+@media (max-width:440px){#empId::placeholder{font-size:13px}.emp-ex{font-size:11.5px;left:calc(14px + 13.4em)}}
