@@ -229,7 +229,7 @@ function vLogin(){
     '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:6px">'+
       '<h1 class="logo" aria-label="일만사 다있소">'+logo()+'</h1><div class="rainbow" aria-hidden="true"></div>'+
       '<p style="margin:0;font-size:15px;color:var(--muted)"><span class="hl">툴</span> 찾느라 <span class="hl">툴툴</span>대던 날은 이제 끝!</p></div>'+
-    '<div class="fg"><label class="lb" for="empId">사번 또는 사무소명</label><div class="emp-wrap"><input id="empId" class="field" autocomplete="username" placeholder="사번 또는 사무소명을 입력하세요"><span class="emp-ex" aria-hidden="true">예) 사번 or 경인1</span></div></div>'+
+    '<div class="fg"><label class="lb" for="empId">사번 또는 사무소명 <span class="emp-ex">예) 사번 or 경인1</span></label><input id="empId" class="field" autocomplete="username" placeholder="사번 또는 사무소명을 입력하세요"></div>'+
     '<label class="chk"><input id="keep" type="checkbox" checked> 이 기기에서 로그인 유지</label>'+
     (LIVE?'':'<label class="chk"><input id="asAdmin" type="checkbox"> 관리자 화면까지 미리보기 <span class="preview-flag">미리보기 전용</span></label>')+
     (S.loginErr?'<div role="alert" style="color:var(--warn);font-size:14px;font-weight:700;text-align:center">'+esc(S.loginErr)+'</div>':'')+
@@ -752,15 +752,6 @@ function ownTip(t){
   try{if(localStorage.getItem('daisso_own_tip')===d)return;localStorage.setItem('daisso_own_tip',d);}catch(e){}
   S.ownTip=true;clearTimeout(ownTimer);ownTimer=setTimeout(function(){S.ownTip=false;render();},5000);
 }
-/* 로그인 예시 글자를 안내 문구 바로 뒤에 붙임 (글자 폭을 재서 위치 계산) */
-function placeEx(){
-  var inp=document.getElementById('empId'),ex=inp&&inp.parentNode.querySelector('.emp-ex');if(!ex)return;
-  var cs=getComputedStyle(inp),ps=getComputedStyle(inp,'::placeholder'),c=placeEx.c||(placeEx.c=document.createElement('canvas')).getContext('2d');
-  c.font=(ps.fontWeight||cs.fontWeight)+' '+(ps.fontSize||cs.fontSize)+' '+cs.fontFamily;
-  var left=parseFloat(cs.paddingLeft)+c.measureText(inp.placeholder).width+8;
-  ex.style.left=left+'px';ex.style.display=(left+ex.offsetWidth>inp.clientWidth-6)?'none':'';
-}
-window.addEventListener('resize',function(){placeEx();});
 function showInstall(){try{var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;return !sa&&matchMedia('(pointer:coarse)').matches;}catch(e){return false;}}
 function vModal(){
   var m=S.modal;if(!m)return '';
@@ -912,7 +903,6 @@ function render(){
   if(S.modal&&keep){Object.keys(keep).forEach(function(id){var el=document.getElementById(id);if(el)el.value=keep[id];});}
   stripFx();
   syncFrames();setTimeout(syncFrames,450);
-  placeEx();
   if(fid){var el=document.getElementById(fid);if(el){el.focus();if(sel){try{el.setSelectionRange(sel[0],sel[1]);}catch(e){}}}}
 }
 
