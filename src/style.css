@@ -721,3 +721,6 @@ button.ic:hover{border-color:var(--navy)}
   .issue-strip .is-lab svg{width:12px!important;height:12px!important}
   .issue-strip .is-items{flex:1 0 100%;min-width:0}
 }
+/* 제안서 모드 자료 창: 화면이 다시 그려져도 유지되도록 본문 밖에 고정 배치 */
+#fpool .pool-frame{position:fixed;z-index:55;border:0;background:#FFFFFF;display:none}
+.present-slot{flex:1}
