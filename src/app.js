@@ -33,7 +33,7 @@ function srchScore(t,q){
 function srcOf(t){return SRCS.filter(function(x){return x.id===t.src;})[0];}
 function srcTag(t,iconOnly){var x=srcOf(t);return x?'<span class="src" title="'+x.l+'">'+x.i+(iconOnly?'':x.l)+'</span>':'';}
 var KLBL={};KINDS.forEach(function(k){KLBL[k.id]=k.label;});
-var NEEDS=[{id:'all',label:'전체',c:'#8C99B3'}].concat(KINDS).concat([{id:'contact',label:'문의처',c:'#8D72C9',phone:true}]);
+var NEEDS=[{id:'all',label:'전체',c:'#8C99B3'}].concat(KINDS).concat([{id:'contact',label:'문의처',c:'#8D72C9',phone:true},{id:'mine',label:'내 자료',c:'#8E7CF0',mine:true}]);
 /* MR은 사번만으로 로그인: 내부 비밀번호를 사번에서 만들어 씀. 관리자는 따로 비밀번호를 둠 */
 /* 사무소 로그인: 사무소명(예: 경인1)을 내부 계정 코드로 바꿔 로그인. 사무소 계정은 즐겨찾기 저장 안 함 */
 var OFFICE_IDS={"남부1":"ofc01","남부2":"ofc02","남부3":"ofc03","동부1":"ofc04","동부2":"ofc05","북부1":"ofc06","북부2":"ofc07","북부3":"ofc08","서부1":"ofc09","서부2":"ofc10","중부":"ofc11","강원":"ofc12","경기1":"ofc13","경기2":"ofc14","경기3":"ofc15","경인1":"ofc16","경인2":"ofc17","경인3":"ofc18","경인4":"ofc19","경남1":"ofc20","경남2":"ofc21","대구1":"ofc22","대구2":"ofc23","대구3":"ofc24","부산1":"ofc25","부산2":"ofc26","부산3":"ofc27","울산":"ofc28","광주1":"ofc29","광주2":"ofc30","대전1":"ofc31","대전2":"ofc32","전주1":"ofc33","전주2":"ofc34","청주1":"ofc35","청주2":"ofc36","폴라리스1":"ofc37","폴라리스2":"ofc38"};
@@ -53,10 +53,11 @@ var REQ_STATUS=['접수','만드는 중','올림'];
    ===================================================================== */
 /* 교육자료는 DB의 종류 목록을 바꾸지 않으려고 kind='notice' + places에 '_edu'로 저장합니다 */
 var EDU_TAG='_edu';
-function toTool(r){var pl=r.places||[],edu=pl.indexOf(EDU_TAG)>=0,tg=pl.filter(function(x){return x!==EDU_TAG;});if(edu&&tg.indexOf('ref')<0)tg.push('ref');return {id:r.id,name:r.name,kind:edu?'notice':r.kind,tags:tg,month:!!r.is_month,doctor:!!r.for_doctor,url:r.url||'',file:r.file_path||'',desc:r.description||'',pub:r.doctor_desc||'',src:r.source||'',by:r.made_by||'',sort:r.sort||0,active:r.active!==false};}
-function fromTool(t){var edu=t.kind==='edu';return {name:t.name,kind:edu?'notice':t.kind,places:edu?t.tags.concat([EDU_TAG]):t.tags,is_month:t.month,for_doctor:t.doctor,url:t.url||null,file_path:t.file||null,description:t.desc,doctor_desc:t.pub,source:t.src||null,made_by:t.by,sort:t.sort||0,active:t.active!==false,updated_at:new Date().toISOString()};}
+function toTool(r){var pl=r.places||[],edu=pl.indexOf(EDU_TAG)>=0,tg=pl.filter(function(x){return x!==EDU_TAG;});if(edu&&tg.indexOf('ref')<0)tg.push('ref');return {owner:r.owner_id||null,id:r.id,name:r.name,kind:edu?'notice':r.kind,tags:tg,month:!!r.is_month,doctor:!!r.for_doctor,url:r.url||'',file:r.file_path||'',desc:r.description||'',pub:r.doctor_desc||'',src:r.source||'',by:r.made_by||'',sort:r.sort||0,active:r.active!==false};}
+function fromTool(t){var o=fromTool0(t);if(t.owner)o.owner_id=t.owner;return o;}
+function fromTool0(t){var edu=t.kind==='edu';return {name:t.name,kind:edu?'notice':t.kind,places:edu?t.tags.concat([EDU_TAG]):t.tags,is_month:t.month,for_doctor:t.doctor,url:t.url||null,file_path:t.file||null,description:t.desc,doctor_desc:t.pub,source:t.src||null,made_by:t.by,sort:t.sort||0,active:t.active!==false,updated_at:new Date().toISOString()};}
 function toScript(r){return {id:r.id,stage:r.stage,type:r.type,title:r.title,text:r.body||'',tool:r.tool_id||null,sort:r.sort||0};}
-function toContact(r){return {id:r.id,topic:r.topic,dept:r.dept||'',tel:r.tel||'',tags:r.places||[],sort:r.sort||0};}
+function toContact(r){return {owner:r.owner_id||null,id:r.id,topic:r.topic,dept:r.dept||'',tel:r.tel||'',tags:r.places||[],sort:r.sort||0};}
 function must(res){if(res.error)throw res.error;return res.data;}
 
 var live={
@@ -86,24 +87,26 @@ var live={
       live.sb.from('contacts').select('*').order('sort'),
       live.sb.from('favorites').select('tool_id')
     ]);
-    return {tools:must(r[0]).map(toTool),scripts:must(r[1]).map(toScript),contacts:must(r[2]).map(toContact),favs:must(r[3]).map(function(x){return x.tool_id;})};
+    var tr0=must(r[0]);
+    return {myOk:!!(tr0[0]&&('owner_id' in tr0[0])),tools:tr0.map(toTool),scripts:must(r[1]).map(toScript),contacts:must(r[2]).map(toContact),favs:must(r[3]).map(function(x){return x.tool_id;})};
   },
   setFav:async function(id,on){if(on)must(await live.sb.from('favorites').insert({tool_id:id}));else must(await live.sb.from('favorites').delete().eq('tool_id',id));},
   track:function(type,target){live.sb.from('events').insert({type:type,target:target||null}).then(function(){});},
   sendRequest:async function(body,place){must(await live.sb.from('requests').insert({body:body,place:place}));},
   fileUrl:async function(path){var r=must(await live.sb.storage.from('files').createSignedUrl(path,3600));return r.signedUrl;},
   saveTool:async function(id,t,file){
-    if(file){var path=Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');must(await live.sb.storage.from('files').upload(path,file,{upsert:false}));t.file=path;t.url='';}
+    if(file){var path=(t.owner?'u/'+t.owner+'/':'')+Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');must(await live.sb.storage.from('files').upload(path,file,{upsert:false}));t.file=path;t.url='';}
     var row=fromTool(t);
     if(id)return toTool(must(await live.sb.from('tools').update(row).eq('id',id).select().single()));
     return toTool(must(await live.sb.from('tools').insert(row).select().single()));
   },
+  promoteTool:async function(id){must(await live.sb.from('tools').update({owner_id:null,active:true}).eq('id',id));},
   deleteTool:async function(id){must(await live.sb.from('tools').delete().eq('id',id));},
   saveScript:async function(id,m){var row={stage:m.stage,type:m.type,title:m.title,body:m.text,tool_id:m.tool||null,sort:m.sort||0};
     if(id)return toScript(must(await live.sb.from('scripts').update(row).eq('id',id).select().single()));
     return toScript(must(await live.sb.from('scripts').insert(row).select().single()));},
   deleteScript:async function(id){must(await live.sb.from('scripts').delete().eq('id',id));},
-  saveContact:async function(id,c){var row={topic:c.topic,dept:c.dept,tel:c.tel,places:c.tags,sort:c.sort||0};
+  saveContact:async function(id,c){var row={topic:c.topic,dept:c.dept,tel:c.tel,places:c.tags,sort:c.sort||0};if(c.owner)row.owner_id=c.owner;
     if(id)return toContact(must(await live.sb.from('contacts').update(row).eq('id',id).select().single()));
     return toContact(must(await live.sb.from('contacts').insert(row).select().single()));},
   deleteContact:async function(id){must(await live.sb.from('contacts').delete().eq('id',id));},
@@ -111,7 +114,7 @@ var live={
   stats:async function(from){return must(await live.sb.rpc('admin_stats',{p_from:from||null}));},
   requests:async function(){return must(await live.sb.from('requests').select('id,body,place,status,office,division,created_at').order('created_at',{ascending:false}));},
   setReqStatus:async function(id,s){must(await live.sb.from('requests').update({status:s}).eq('id',id));},
-  members:async function(){return must(await live.sb.from('profiles').select('emp_no,name,division,office,role').order('office').order('name'));},
+  members:async function(){return must(await live.sb.from('profiles').select('id,emp_no,name,division,office,role').order('office').order('name'));},
   upsertMember:async function(m){must(await live.sb.rpc('admin_upsert_member',{p_emp_no:m.emp_no,p_name:m.name,p_division:m.division,p_office:m.office,p_role:m.role,p_password:m.password||null}));},
   deleteMember:async function(emp){must(await live.sb.rpc('admin_delete_member',{p_emp_no:emp}));},
   changePassword:async function(pw){var r=await live.sb.auth.updateUser({password:pw});if(r.error)throw r.error;}
@@ -189,7 +192,9 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function byId(id){for(var i=0;i<S.tools.length;i++){if(S.tools[i].id===id)return S.tools[i];}return null;}
 function areaLabel(id){if(id==='month')return '이달의 주요 이슈';if(id==='all')return '전체';for(var i=0;i<PLACES.length;i++){if(PLACES[i].id===id)return PLACES[i].label;}return '';}
 function inPlace(t,p){if(p==='month')return !!t.month;return p==='none'||p==='all'||t.tags.indexOf(p)>=0||(t.kind==='edu'&&p==='ref');}
-function inNeed(t,n){return n==='none'||n==='all'||t.kind===n;}
+function inNeed(t,n){if(n==='mine')return !!t.owner;if(t.owner)return false;return n==='none'||n==='all'||t.kind===n;}
+function canMine(){return !!(S.myOk&&!isOfficeAcct());}
+function kTag(t){return t.owner?'<span class="tag kk-mine">내 자료</span>':'<span class="tag kk-'+t.kind+'">'+(KLBL[t.kind]||'자료')+'</span>';}
 function say(msg){S.toast=msg;clearTimeout(toastTimer);toastTimer=setTimeout(function(){S.toast='';render();},2800);}
 function fail(e){console.error(e);say((e&&e.message)||'처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.');render();}
 function activeTools(){return S.tools.filter(function(t){return t.active;});}
@@ -269,10 +274,10 @@ function vTools(){
      '<div class="search"><label for="q" class="sr">툴 검색</label>'+I.search+'<input id="q" type="search" value="'+esc(S.q)+'" placeholder="툴이나 키워드 (예: 기관신고, 차트 연동, 검체위수탁, 기본교육 답지)"></div></section>';
   h+='<section class="blk"><div class="filters"><div class="fgroup place" role="group" aria-label="어디 가세요?"><span class="flab">어디 가세요?</span>';
   [{id:'all',label:'전체',c:'#8C99B3'}].concat(PLACES).forEach(function(p){var on=p.id===S.place&&!S.favOnly;
-    var n=activeTools().filter(function(t){return inPlace(t,p.id);}).length;
+    var n=activeTools().filter(function(t){return !t.owner&&inPlace(t,p.id);}).length;
     h+='<button type="button" class="tab'+(on?' on':'')+'" data-act="place" data-v="'+p.id+'" aria-pressed="'+on+'"><span class="dot" style="background:'+p.c+'" aria-hidden="true"></span>'+p.label+'<span class="n">'+n+'</span></button>';});
   h+='</div><div class="fgroup" role="group" aria-label="뭐가 필요하세요?"><span class="flab">뭐가 필요하세요?</span>';
-  NEEDS.forEach(function(n){var on=n.id===S.need&&!S.favOnly;
+  NEEDS.forEach(function(n){if(n.mine&&!canMine())return;var on=n.id===S.need&&!S.favOnly;
     var cnt=n.id==='script'?S.scripts.length:n.id==='contact'?S.contacts.length:activeTools().filter(function(t){return inNeed(t,n.id)&&inPlace(t,S.place);}).length;
     h+='<button type="button" class="tab'+(on?' on':'')+'" data-act="need" data-v="'+n.id+'" aria-pressed="'+on+'">'+(n.phone?I.phone:'<span class="dot" style="background:'+n.c+'" aria-hidden="true"></span>')+(n.sub?'<span class="tw">'+n.label+'<small>'+n.sub+'</small></span>':n.label)+'<span class="n">'+cnt+'</span></button>';});
   h+='</div></div>';
@@ -296,12 +301,13 @@ function vResults(){
     }).sort(function(a,b){return (q?srchScore(b,q)-srchScore(a,q)||(b.month?1:0)-(a.month?1:0):0)||a.sort-b.sort;}); /* 평소엔 관리자가 정한 순서, 검색 땐 주요 이슈 먼저 */
     var parts=[];
     if(S.favOnly)parts.push('즐겨찾기한 툴');
-    else{if(S.place!=='none')parts.push(areaLabel(S.place));if(S.need!=='none')parts.push(S.need==='all'?'전체':KLBL[S.need]||'문의처');if(!parts.length)parts.push('검색 결과');}
+    else{if(S.place!=='none')parts.push(areaLabel(S.place));if(S.need!=='none')parts.push(S.need==='all'?'전체':(S.need==='mine'?'내 자료':KLBL[S.need]||'문의처'));if(!parts.length)parts.push('검색 결과');}
     if(parts.length===2&&parts[0]==='전체'&&parts[1]==='전체')parts=['전체'];label=esc(parts.join(' · '))+(q?' · "'+esc(S.q.trim())+'" 검색':'')+' · '+list.length+'개';
   }
   h+='<div class="list-h"><span class="muted" style="font-size:14px">'+label+'</span>'+
      '<button type="button" class="simple-sw fav'+(S.favOnly?' on':'')+'" data-act="favOnly" aria-pressed="'+S.favOnly+'"><span class="st" aria-hidden="true">★</span>즐겨찾기만<span class="knob" aria-hidden="true"></span></button>'+
      '<span class="vsw" role="group" aria-label="보기 방식"><button type="button" data-act="view" data-v="card" class="'+(S.view!=='list'?'on':'')+'" aria-pressed="'+(S.view!=='list')+'" title="카드형">'+IC_GRID+'</button><button type="button" data-act="view" data-v="list" class="'+(S.view==='list'?'on':'')+'" aria-pressed="'+(S.view==='list')+'" title="한 줄형">'+IC_LIST+'</button></span>'+'</div>';
+  if(S.need==='mine'&&!S.favOnly)h+=vMineHead();
   if(idle){
     h+='<div class="prompt"><b>가는 곳이나 필요한 걸 골라주세요</b><span class="muted">하나만 골라도 되고, 둘 다 고르면 딱 맞는 것만 꺼내드려요.</span></div>';
   }else if(!S.favOnly&&S.need==='script'){
@@ -320,7 +326,7 @@ function vResults(){
     var rest=list; /* 주요 이슈는 위 줄에서 강조 + 아래 카드에도 한 번 더 */
     if(rest.length)h+=S.view==='list'?'<div class="lrows" role="list">'+rest.map(vRow).join('')+'</div>':(S.need==='brochure'&&!S.favOnly)?vGallery(rest):'<div class="grid">'+rest.map(vCard).join('')+'</div>';
   }
-  else{h+='<div class="prompt"><span>'+(S.favOnly?'아직 즐겨찾기한 툴이 없어요. 카드의 별을 눌러 담아보세요.':'찾는 툴이 아직 없네요. 아래에서 요청해 주세요.')+'</span></div>';}
+  else{h+='<div class="prompt"><span>'+(S.favOnly?'아직 즐겨찾기한 툴이 없어요. 카드의 별을 눌러 담아보세요.':(S.need==='mine'?'아직 올린 자료가 없어요. 위 "+ 내 자료 올리기"로 올려보세요.':'찾는 툴이 아직 없네요. 아래에서 요청해 주세요.'))+'</span></div>';}
   if(q&&!S.favOnly&&S.need!=='contact'){var cm=S.contacts.filter(function(c){return cMatch(c,q);});if(cm.length)h+='<section class="cfound"><h3>'+I.phone+'문의처 '+cm.length+'건</h3><div class="tbl-box"><table class="ctbl" style="min-width:560px"><tbody>'+cRows(cm)+'</tbody></table></div></section>';}
   return h;
 }
@@ -333,23 +339,33 @@ function vRow(t){
   /* 한 줄형 B안: 썸네일 자리는 항상 비워두고, 1줄=이름(+이슈 점), 2줄=종류·출처·설명 */
   /* 맨 앞 칸: 브로셔는 미리보기, 나머지는 색 종류 꼬리표 → 둘째 줄엔 출처·설명만 */
   var meta=[srcOf(t)?srcOf(t).l:'',t.desc?esc(t.desc):''].filter(Boolean).join(' · ');
-  var lead=th||'<span class="tag kk-'+t.kind+'">'+(KLBL[t.kind]||'자료')+'</span>';
+  var lead=th||kTag(t);
   return '<div class="lr b2" role="listitem"><span class="lr-slot">'+lead+'</span>'+
     '<div class="lr-main" title="'+esc(t.name+(t.desc?' — '+t.desc:''))+'"><div class="lr-nm">'+esc(t.name)+(t.month?'<em class="lr-iss">● 이달의 이슈</em>':'')+'</div><div class="lr-ds">'+meta+'</div></div>'+
     '<button type="button" class="star'+(fav?' on':'')+'" data-act="fav" data-v="'+t.id+'" aria-pressed="'+fav+'" aria-label="'+esc(t.name)+' 즐겨찾기">'+I.star+'</button>'+
     '<button type="button" class="btn btn-primary" data-act="open" data-v="'+t.id+'">꺼내 쓰기</button>'+
     (t.doctor?'<button type="button" class="btn '+(inB?'btn-gold on':'btn-line')+'" data-act="basket" data-v="'+t.id+'" aria-pressed="'+inB+'">'+I.bag+(inB?'담았어요':'담기')+'</button>':'<span class="btn btn-no">'+I.lock+'내부용</span>')+'</div>';
 }
+/* 내 자료: 올리기 버튼 + 내 연락처 */
+function vMineHead(){
+  var mc=S.contacts.filter(function(c){return c.owner===S.uid;});
+  var h='<div class="mine-head"><button type="button" class="mine-add" data-act="myNew">+ 내 자료 올리기<small>PDF·이미지·HTML·링크 · 나만 보여요</small></button>'+
+    '<button type="button" class="mine-add" data-act="myCNew">+ 내 연락처 추가<small>자주 거는 번호 · 나만 보여요</small></button></div>';
+  if(mc.length)h+='<section class="cfound" style="margin:0 0 16px"><h3>'+I.phone+'내 연락처 '+mc.length+'건</h3><div class="tbl-box"><table class="ctbl" style="min-width:560px"><tbody>'+
+    mc.map(function(c){var tel=String(c.tel||'');return '<tr><td style="font-weight:700">'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td class="ctel"><a href="tel:'+esc(tel.replace(/[^0-9+]/g,''))+'">'+esc(tel)+'</a></td><td style="white-space:nowrap;text-align:right"><button type="button" class="lnk-s" data-act="myCEdit" data-v="'+c.id+'">수정</button> <button type="button" class="lnk-s" data-act="delAsk" data-v="contact:'+c.id+'">삭제</button></td></tr>';}).join('')+'</tbody></table></div></section>';
+  return h;
+}
 function vCard(t){
   var fav=!!S.favs[t.id],inB=S.basket.indexOf(t.id)>=0;
-  var h='<article class="card"><div class="card-h"><div class="tags"><span class="tag kk-'+t.kind+'">'+(KLBL[t.kind]||'자료')+'</span>'+srcTag(t)+(t.month?'<span class="tag a-issue">이달의 주요 이슈</span>':'')+'</div>'+
+  var h='<article class="card"><div class="card-h"><div class="tags">'+kTag(t)+srcTag(t)+(t.month?'<span class="tag a-issue">이달의 주요 이슈</span>':'')+'</div>'+
     '<button type="button" class="star'+(fav?' on':'')+'" data-act="fav" data-v="'+t.id+'" aria-pressed="'+fav+'" aria-label="'+esc(t.name)+' 즐겨찾기">'+I.star+'</button></div>'+
     (t.kind==='brochure'&&isImg(t)?'<h3>'+esc(t.name)+'</h3>'+cThumb(t):
       '<div class="txt"><h3>'+esc(t.name)+'</h3><p>'+esc(t.desc)+'</p>'+(t.name.length>18||t.desc.length>52?'<div class="full" aria-hidden="true"><b>'+esc(t.name)+'</b>'+esc(t.desc)+'</div>':'')+'</div>')+'<div class="acts">'+
     '<button type="button" class="btn btn-primary" data-act="open" data-v="'+t.id+'">꺼내 쓰기</button>';
   if(t.doctor){h+='<button type="button" class="btn '+(inB?'btn-gold on':'btn-line')+'" data-act="basket" data-v="'+t.id+'" aria-pressed="'+inB+'">'+I.bag+(inB?'담았어요':'제안서에 담기')+'</button>';}
-  else{h+='<span class="btn btn-no" title="내부용 자료라 제안서에 담을 수 없어요">'+I.lock+'내부용</span>';}
+  else{h+='<span class="btn btn-no" title="내부용 자료라 제안서에 담을 수 없어요">'+I.lock+(t.owner?'나만 보기':'내부용')+'</span>';}
   h+='</div>';
+  if(t.owner&&t.owner===S.uid)h+='<div class="mine-acts"><button type="button" data-act="myEdit" data-v="'+t.id+'">수정</button><button type="button" data-act="delAsk" data-v="tool:'+t.id+'">삭제</button></div>';
   return h+'</article>';
 }
 /* 브로셔 갤러리: 이미지로 올린 브로셔는 포스터 미리보기 */
@@ -419,7 +435,7 @@ function cRows(list){return list.map(function(c){var g=CGRP.filter(function(x){r
   return '<tr><td><span class="tag '+g.c+'">'+g.l+'</span></td><td style="font-weight:700">'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td class="ctel"><a href="tel:'+esc(tel.replace(/[^0-9+]/g,''))+'">'+esc(tel)+'</a></td></tr>';}).join('');}
 function vContacts(){
   var q=S.q.trim().toLowerCase(),cg=S.cgrp||'all';
-  var base=S.contacts.filter(function(c){return inPlace(c,S.place)&&cMatch(c,q);});
+  var base=S.contacts.filter(function(c){return !c.owner&&inPlace(c,S.place)&&cMatch(c,q);});
   var list=base.filter(function(c){return cg==='all'||cgroup(c)===cg;});
   var used=CGRP.filter(function(g){return S.contacts.some(function(c){return cgroup(c)===g.id;});});
   var h='<div class="inbanner">'+I.lock+'내부용 · 담당자 개인 번호 대신 부서와 대표번호만 넣습니다. 위 검색창에 기관·부서·용도를 쳐도 찾아져요.</div>';
@@ -529,7 +545,8 @@ function vStats(){
   var divs={};(mem.length?mem:rows).forEach(function(r){if(r.division)divs[r.division]=1;});
   function inScope(r){if(scope==='all')return true;var p=scope.split(':');return p[0]==='d'?r.division===p[1]:r.office===p[1];}
   var R=rows.filter(inScope);
-  function sum(type,target){return R.filter(function(r){return r.type===type&&(target===undefined||r.target===target);}).reduce(function(a,r){return a+Number(r.cnt);},0);}
+  var PERS={};(S.allTools||[]).forEach(function(t){if(t.owner)PERS[t.id]=t;});
+  function sum(type,target){return R.filter(function(r){return r.type===type&&(target===undefined?!PERS[r.target]:r.target===target);}).reduce(function(a,r){return a+Number(r.cnt);},0);}
   var people=R.filter(function(r){return r.type==='any';}).reduce(function(a,r){return a+Number(r.people);},0);
   var total=mem.filter(function(m){return inScope(m)&&!/^ofc\d+$/.test(m.emp_no||'');}).length; /* 사무소 계정은 인원 수에서 제외 */
   if(total&&people>total)people=total; /* 소속이 바뀐 사람은 집계 묶음이 둘로 나뉘어 두 번 셀 수 있어 등록 인원으로 맞춤 */
@@ -548,7 +565,7 @@ function vStats(){
     Object.keys(o2d).filter(function(o){return o2d[o]===curD;}).sort().map(function(o){return chip('o:'+o,o);}).join('')+'</div>';}
   h+='</div>';
   h+=vTrend(inScope);
-  var tr=S.tools.map(function(t){return {t:t,f:sum('fav_now',t.id),b:sum('basket',t.id),o:sum('open',t.id)+sum('present',t.id)};});
+  var tr=S.tools.filter(function(t){return !t.owner;}).map(function(t){return {t:t,f:sum('fav_now',t.id),b:sum('basket',t.id),o:sum('open',t.id)+sum('present',t.id)};});
   tr.sort(function(a,b){return (b.b-a.b)||(b.o-a.o)||(b.f-a.f);});
   var byKind={};tr.forEach(function(r){var fk=r.t.kind;byKind[fk]=(byKind[fk]||0)+r.b*2+r.f;});
   var topKind=Object.keys(byKind).sort(function(a,b){return byKind[b]-byKind[a];})[0];
@@ -573,6 +590,13 @@ function vStats(){
     '<div class="bar2" title="제안서에 담기"><span class="red">'+I.bag+'</span><span class="t"><i style="width:'+(r.b/mb*100)+'%;background:#C2410C"></i></span><span class="v">'+r.b+'</span></div>'+
     '<div class="bar2"><span class="gold">★</span><span class="t"><i style="width:'+(r.f/mf*100)+'%;background:#D9B25F"></i></span><span class="v">'+r.f+'</span></div></div></div>';});
   h+='</div></section>';
+  /* 개인 업로드: 공식 자료와 따로 집계, 올린 사람은 사무소만 표시 */
+  var pl=Object.keys(PERS).map(function(id){var t=PERS[id],own=(mem.filter(function(m){return m.id===t.owner;})[0]||{});return {t:t,office:own.office||'-',o:sum('open',id),p:sum('present',id)};});
+  if(pl.length){pl.sort(function(a,b){return (b.p-a.p)||(b.o-a.o);});
+    var po=pl.reduce(function(a,r){return a+r.o;},0),pp=pl.reduce(function(a,r){return a+r.p;},0);
+    h+='<section class="blk pers"><h2>개인 업로드 <span class="muted" style="font-size:14px;font-weight:500">· 담당자가 직접 올린 자료 (공식 순위와 따로 집계)</span></h2>'+
+      '<div class="pk"><div><span>올린 자료</span><b>'+pl.length+'</b></div><div><span>혼자 꺼내 쓰기</span><b>'+po+'</b></div><div><span>원장님께</span><b>'+pp+'</b></div></div><div class="rank">'+
+      pl.slice(0,10).map(function(r,i){return '<div class="pr-row"><span class="no">'+(i+1)+'</span><span class="nm">'+esc(r.t.name)+'</span><span class="muted">'+esc(r.office)+' · 혼자 '+r.o+' · 원장님께 '+r.p+'</span><button type="button" class="pr-btn" data-act="promote" data-v="'+r.t.id+'">공식으로 올리기</button></div>';}).join('')+'</div></section>';}
   var spread=tr.filter(function(r){return r.b>=1;}),tidy=tr.filter(function(r){return r.t.active&&!r.f&&!r.b&&rows.length;});
   var ra={};reqs.forEach(function(q){var k=areaLabel(q.place)||'기타';ra[k]=(ra[k]||0)+1;});
   var waiting=reqs.filter(function(q){return q.status==='접수';}).length;
@@ -631,7 +655,7 @@ function vToolAdmin(){
 }
 function vAdmList(){
   var k=S.admKind||'all',sf=S.admSrc||'all',aq=(S.aq||'').trim();
-  var list=S.tools.filter(function(t){return (k==='all'||t.kind===k)&&(sf==='all'||(sf==='none'?!t.src:t.src===sf))&&(!aq||srchScore(t,aq)>0);});
+  var list=S.tools.filter(function(t){return !t.owner&&(k==='all'||t.kind===k)&&(sf==='all'||(sf==='none'?!t.src:t.src===sf))&&(!aq||srchScore(t,aq)>0);});
   if(aq)list.sort(function(a,b){return srchScore(b,aq)-srchScore(a,aq);});
   if(!list.length)return '<div class="prompt muted">'+(aq?'"'+esc(aq)+'"에 맞는 자료가 없어요.':'이 종류로 등록된 자료가 없어요. "+ 자료 추가"로 올려보세요.')+'</div>';
   var h='<div class="mrows" role="list">';
@@ -655,7 +679,7 @@ function vScriptAdmin(){
 function vContactAdmin(){
   var h='<div class="inbanner">담당자 개인 이름·휴대폰 대신 부서명과 대표번호만 넣어주세요.</div><div style="display:flex;justify-content:flex-end"><button type="button" class="btn btn-primary" data-act="newContact">+ 문의처 추가</button></div>';
   h+='<div class="tbl-box"><table><thead><tr><th>이럴 때</th><th>부서</th><th>연락처</th><th>분류</th><th></th></tr></thead><tbody>';
-  S.contacts.forEach(function(c){h+='<tr><td>'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td>'+esc(c.tel)+'</td><td>'+esc(c.tags.map(areaLabel).join(', '))+'</td>'+
+  S.contacts.filter(function(c){return !c.owner;}).forEach(function(c){h+='<tr><td>'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td>'+esc(c.tel)+'</td><td>'+esc(c.tags.map(areaLabel).join(', '))+'</td>'+
     '<td style="white-space:nowrap"><button type="button" class="btn btn-line" data-act="editContact" data-v="'+c.id+'" style="min-height:36px">수정</button> <button type="button" class="btn btn-ghost" data-act="delAsk" data-v="contact:'+c.id+'">삭제</button></td></tr>';});
   return h+'</tbody></table></div>';
 }
@@ -792,6 +816,17 @@ function vModal(){
       '<label class="chk"><input id="fActive" type="checkbox"'+(v.active?' checked':'')+'> MR 화면에 보이기</label></div></div>'+
       '<div class="fg full"><label class="lb" for="fPub">원장님께 보이는 설명</label><input id="fPub" class="field" value="'+esc(v.pub)+'" placeholder="거래처 모드 카드에 나오는 문장. 비우면 위 설명을 씁니다"></div></div>',true);
   }
+  if(m==='my'){
+    var mt=S.edit?byId(S.edit):null,mv=mt||{name:'',url:'',file:'',desc:'',doctor:true};
+    return modalWrap('myForm',mt?'✏️ 내 자료 수정':'✏️ 내 자료 올리기','<div class="form-grid">'+
+      '<div class="fg full"><label class="lb" for="myName">이름</label><input id="myName" class="field" value="'+esc(mv.name)+'" placeholder="예: B의원 맞춤 수익 계산표"></div>'+
+      '<div class="fg full"><label class="lb" for="myFile">파일 (PDF·이미지·HTML, 20MB까지)</label><input id="myFile" class="field" type="file" accept=".pdf,.html,.htm,image/*" style="padding:10px">'+
+        (mv.file?'<span class="muted" style="font-size:13px">지금 파일: '+esc(mv.file.replace(/^.*\//,'').replace(/^\d+-/,''))+' · 새 파일을 고르면 바뀝니다</span>':'')+'</div>'+
+      '<div class="fg full"><label class="lb" for="myUrl">또는 링크</label><input id="myUrl" class="field" value="'+esc(mv.url)+'" placeholder="https://"></div>'+
+      '<div class="fg full"><label class="lb" for="myDesc">한 줄 설명 (선택)</label><input id="myDesc" class="field" value="'+esc(mv.desc)+'" placeholder="언제 쓰는 자료인지"></div>'+
+      '<div class="fg full"><label class="chk"><input id="myDoc" type="checkbox"'+(mv.doctor?' checked':'')+'> 원장님께 보여드려도 돼요 (제안서에 담기 가능)</label></div>'+
+      '<div class="fg full"><div class="mine-note">✏️ 내 자료는 나만 볼 수 있어요. 다만 관리자는 자료 이름과 사용 횟수를 볼 수 있고, 좋은 자료는 공식 자료로 올려 함께 쓸 수 있어요.</div></div></div>');
+  }
   if(m==='script'){
     var sc=S.edit?S.scripts.filter(function(x){return x.id===S.edit;})[0]:null;
     var w=sc||{stage:'s1',type:'base',title:'',text:'',tool:null};
@@ -805,11 +840,11 @@ function vModal(){
   if(m==='contact'){
     var c=S.edit?S.contacts.filter(function(x){return x.id===S.edit;})[0]:null;
     var cv=c||{topic:'',dept:'',tel:'',tags:['new','keep']};
-    return modalWrap('contactForm',c?'문의처 수정':'문의처 추가',
+    return modalWrap('contactForm',S.myC?(c?'내 연락처 수정':'내 연락처 추가'):(c?'문의처 수정':'문의처 추가'),
       '<div class="fg"><label class="lb" for="cTopic">이럴 때</label><input id="cTopic" class="field" value="'+esc(cv.topic)+'" placeholder="예: 청구 기준·수가 문의"></div>'+
       '<div class="fg"><label class="lb" for="cDept">부서</label><input id="cDept" class="field" value="'+esc(cv.dept)+'"></div>'+
       '<div class="fg"><label class="lb" for="cTel">대표번호</label><input id="cTel" class="field" value="'+esc(cv.tel)+'"></div>'+
-      '<div class="fg"><span class="lb">어디 갈 때 필요한가요?</span><div class="checks">'+placeOptions(cv.tags)+'</div></div>');
+      (S.myC?'<div class="mine-note">나만 보는 연락처예요. 개인 휴대폰 번호는 꼭 필요할 때만 넣어주세요.</div>':'<div class="fg"><span class="lb">어디 갈 때 필요한가요?</span><div class="checks">'+placeOptions(cv.tags)+'</div></div>'));
   }
   if(m==='user'){
     var u=S.edit?(S.members||[]).filter(function(x){return x.emp_no===S.edit;})[0]:null;
@@ -874,7 +909,7 @@ async function afterLogin(uid){
   S.uid=uid;
   S.me=await api.profile(uid);
   var d=await api.loadAll();
-  S.tools=d.tools;S.scripts=d.scripts;S.contacts=d.contacts;
+  S.myOk=!!d.myOk;S.allTools=d.tools;S.tools=d.tools.filter(function(t){return !t.owner||t.owner===uid;});S.scripts=d.scripts;S.contacts=d.contacts.filter(function(c){return !c.owner||c.owner===uid;});
   S.favs={};d.favs.forEach(function(id){S.favs[id]=true;});
   try{var b=JSON.parse(sessionStorage.getItem('daisso_basket')||'[]');S.basket=b.filter(function(id){var t=byId(id);return t&&t.doctor;});}catch(e){}
   S.mode='prep';S.page='tools';
@@ -1008,8 +1043,13 @@ document.addEventListener('click',function(e){
     case 'editTool':S.modal='tool';S.edit=v;break;
     case 'newScript':S.modal='script';S.edit=null;break;
     case 'editScript':S.modal='script';S.edit=v;break;
-    case 'newContact':S.modal='contact';S.edit=null;break;
-    case 'editContact':S.modal='contact';S.edit=v;break;
+    case 'newContact':S.modal='contact';S.edit=null;S.myC=false;break;
+    case 'editContact':S.modal='contact';S.edit=v;S.myC=false;break;
+    case 'myNew':S.modal='my';S.edit=null;break;
+    case 'myEdit':S.modal='my';S.edit=v;break;
+    case 'myCNew':S.modal='contact';S.edit=null;S.myC=true;break;
+    case 'myCEdit':S.modal='contact';S.edit=v;S.myC=true;break;
+    case 'promote':api.promoteTool(v).then(function(){(S.allTools||[]).forEach(function(t){if(t.id===v)t.owner=null;});var pt=(S.allTools||[]).filter(function(t){return t.id===v;})[0];if(pt&&!byId(v))S.tools.push(pt);say('공식 자료로 올렸어요. 자료 관리에서 분류를 정해주세요.');render();}).catch(fail);break;
     case 'newUser':S.modal='user';S.edit=null;break;
     case 'editUser':S.modal='user';S.edit=v;break;
     case 'bulkUsers':S.modal='bulk';break;
@@ -1119,6 +1159,22 @@ document.addEventListener('submit',async function(e){
       if(!saved.doctor||!saved.active){S.basket=S.basket.filter(function(x){return x!==saved.id;});saveBasket();}
       S.modal=null;S.edit=null;say('저장했어요. MR 화면에 바로 반영됩니다.');
     }
+    if(f.id==='myForm'){
+      var mn=val('myName');if(!mn){say('이름을 넣어주세요.');render();return;}
+      var mu=val('myUrl');if(mu&&!/^https?:\/\//i.test(mu)){say('링크는 https:// 로 시작해야 해요.');render();return;}
+      var mfEl=document.getElementById('myFile'),mf=mfEl&&mfEl.files&&mfEl.files[0]||null,mold=S.edit?byId(S.edit):null;
+      if(mf&&mf.size>20*1024*1024){say('파일은 20MB까지 올릴 수 있어요.');render();return;}
+      if(!mf&&!mu&&!(mold&&mold.file)){say('파일이나 링크 중 하나는 넣어주세요.');render();return;}
+      if(!mold&&S.tools.filter(function(t){return t.owner===S.uid;}).length>=30){say('내 자료는 30개까지 올릴 수 있어요. 안 쓰는 자료를 지워주세요.');render();return;}
+      var fname=mf?mf.name:(mu?'':(mold&&mold.file)||'');
+      var mk=mu&&!mf?'site':(/\.html?$/i.test(fname)?'tool':'notice');
+      var md={name:mn,kind:mk,src:'own',by:(S.me&&S.me.name)||'',url:mf?'':mu,file:mf||mu?'':(mold?mold.file:''),desc:val('myDesc'),pub:'',tags:['new','keep','ref'],month:false,doctor:checked('myDoc'),active:true,sort:9000,owner:S.uid};
+      S.busy=true;render();
+      var ms0=await api.saveTool(S.edit,md,mf);
+      if(S.edit){S.tools=S.tools.map(function(t){return t.id===S.edit?ms0:t;});}else{S.tools.push(ms0);}
+      if(!ms0.doctor){S.basket=S.basket.filter(function(x){return x!==ms0.id;});saveBasket();}
+      S.modal=null;S.edit=null;say(mold?'수정했어요.':'올렸어요. "내 자료"에서 볼 수 있어요.');
+    }
     if(f.id==='scriptForm'){
       var title=val('mTitle');if(!title){say('제목을 넣어주세요.');render();return;}
       var old2=S.edit?S.scripts.filter(function(x){return x.id===S.edit;})[0]:null;
@@ -1131,7 +1187,8 @@ document.addEventListener('submit',async function(e){
     if(f.id==='contactForm'){
       var topic=val('cTopic');if(!topic){say('어떤 문의인지 적어주세요.');render();return;}
       var old3=S.edit?S.contacts.filter(function(x){return x.id===S.edit;})[0]:null;
-      var cd={topic:topic,dept:val('cDept'),tel:val('cTel'),tags:[].slice.call(f.querySelectorAll('input[name=tg]:checked')).map(function(x){return x.value;}),sort:old3?old3.sort:S.contacts.length+1};
+      var cd={topic:topic,dept:val('cDept'),tel:val('cTel'),tags:S.myC?['new','keep','ref']:[].slice.call(f.querySelectorAll('input[name=tg]:checked')).map(function(x){return x.value;}),sort:old3?old3.sort:S.contacts.length+1};
+      if(S.myC)cd.owner=S.uid;
       S.busy=true;render();
       var cs=await api.saveContact(S.edit,cd);
       if(S.edit){S.contacts=S.contacts.map(function(x){return x.id===S.edit?cs:x;});}else{S.contacts.push(cs);}
