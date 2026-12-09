@@ -741,5 +741,9 @@ button.ic:hover{border-color:var(--navy)}
 .pr-btn{border:1px solid #8E7CF0;color:#5B4BC4;background:#FFFFFF;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 @media (max-width:640px){.mine-head{grid-template-columns:1fr}.pr-row{flex-wrap:wrap}}
 /* 로그인: 예시는 제목 옆에 연하게, 하단 문의 */
-.emp-ex{font-size:12.5px;font-weight:500;color:#B4BDCB;margin-left:6px}
+.emp-ex{font-size:12px;font-weight:500;color:#BCC4D0;margin-left:6px}
+.emp-wrap{position:relative}
+.in-ex{position:absolute;top:50%;transform:translateY(-50%);margin:0;pointer-events:none;white-space:nowrap;display:none}
+.ex-in .in-ex{display:block}.ex-in .lbl-ex{display:none}
+#empId:not(:placeholder-shown)+.in-ex{display:none!important}
 .login-help{margin:10px 0 0;text-align:center;font-size:12px;color:#B4BDCB}

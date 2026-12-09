@@ -751,7 +751,11 @@ button.ic:hover{border-color:var(--navy)}
 .pr-btn{border:1px solid #8E7CF0;color:#5B4BC4;background:#FFFFFF;border-radius:999px;padding:4px 10px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
 @media (max-width:640px){.mine-head{grid-template-columns:1fr}.pr-row{flex-wrap:wrap}}
 /* 로그인: 예시는 제목 옆에 연하게, 하단 문의 */
-.emp-ex{font-size:12.5px;font-weight:500;color:#B4BDCB;margin-left:6px}
+.emp-ex{font-size:12px;font-weight:500;color:#BCC4D0;margin-left:6px}
+.emp-wrap{position:relative}
+.in-ex{position:absolute;top:50%;transform:translateY(-50%);margin:0;pointer-events:none;white-space:nowrap;display:none}
+.ex-in .in-ex{display:block}.ex-in .lbl-ex{display:none}
+#empId:not(:placeholder-shown)+.in-ex{display:none!important}
 .login-help{margin:10px 0 0;text-align:center;font-size:12px;color:#B4BDCB}
 </style>
 </head>
@@ -990,7 +994,7 @@ function vLogin(){
     '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:6px">'+
       '<h1 class="logo" aria-label="일만사 다있소">'+logo()+'</h1><div class="rainbow" aria-hidden="true"></div>'+
       '<p style="margin:0;font-size:15px;color:var(--muted)"><span class="hl">툴</span> 찾느라 <span class="hl">툴툴</span>대던 날은 이제 끝!</p></div>'+
-    '<div class="fg"><label class="lb" for="empId">사번 또는 사무소명 <span class="emp-ex">예) 사번 or 경인1</span></label><input id="empId" class="field" autocomplete="username" placeholder="사번 또는 사무소명을 입력하세요"></div>'+
+    '<div class="fg"><label class="lb" for="empId">사번 또는 사무소명 <span class="emp-ex lbl-ex">예) 사번 or 경인1</span></label><div class="emp-wrap"><input id="empId" class="field" autocomplete="username" placeholder="사번 또는 사무소명을 입력하세요"><span class="emp-ex in-ex" aria-hidden="true">예) 사번 or 경인1</span></div></div>'+
     '<label class="chk"><input id="keep" type="checkbox" checked> 이 기기에서 로그인 유지</label>'+
     (LIVE?'':'<label class="chk"><input id="asAdmin" type="checkbox"> 관리자 화면까지 미리보기 <span class="preview-flag">미리보기 전용</span></label>')+
     (S.loginErr?'<div role="alert" style="color:var(--warn);font-size:14px;font-weight:700;text-align:center">'+esc(S.loginErr)+'</div>':'')+
@@ -1048,7 +1052,7 @@ function vTools(){
   h+='</section>';
   h+='<section class="req"><div><div style="font-weight:700">찾는 툴이 없나요? <span style="font-size:13px;font-weight:500;color:#9AA5B5;margin-left:6px">· 담당 이혜선 CM</span></div><div class="muted" style="font-size:14px">필요한 툴이나 자료를 알려주시면 다음 달 공략 툴로 만들어 올려드립니다.</div></div>'+
      '<button type="button" class="btn btn-primary" data-act="openReq">툴 요청하기</button></section>';
-  if(showInstall())h+='<button type="button" class="inst-card" data-act="installHelp"><span class="inst-ic" aria-hidden="true">📱</span><span><b>홈 화면에 앱처럼 추가하기</b><small>아이콘 한 번으로 바로 열어요</small></span><span class="x">방법 보기 ›</span></button>';
+  if(showInstall())h+='<button type="button" class="inst-card" data-act="installHelp"><span class="inst-ic" aria-hidden="true">📱</span><span><b>휴대폰에 앱처럼 설치하기</b><small>휴대폰에 앱 설치해두면 필요한 자료를 빠르게 찾을 수 있습니다.</small></span><span class="x">방법 보기 ›</span></button>';
   h+='</div>';
   return h+vBasketBar();
 }
@@ -1513,7 +1517,16 @@ function ownTip(t){
   try{if(localStorage.getItem('daisso_own_tip')===d)return;localStorage.setItem('daisso_own_tip',d);}catch(e){}
   S.ownTip=true;clearTimeout(ownTimer);ownTimer=setTimeout(function(){S.ownTip=false;render();},5000);
 }
-function showInstall(){try{var sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;return !sa&&matchMedia('(pointer:coarse)').matches;}catch(e){return false;}}
+/* 로그인 예시: 입력칸 안 안내 문구 바로 뒤에 연하게. 칸이 좁으면 제목 옆에 표시 */
+function placeEx(){
+  var inp=document.getElementById('empId');if(!inp)return;var wrap=inp.parentNode,ex=wrap.querySelector('.in-ex');if(!ex)return;
+  var cs=getComputedStyle(inp),c=placeEx.c||(placeEx.c=document.createElement('canvas').getContext('2d'));
+  c.font=cs.fontWeight+' '+getComputedStyle(inp,'::placeholder').fontSize+' '+cs.fontFamily;
+  var left=parseFloat(cs.paddingLeft)+c.measureText(inp.placeholder).width+10;ex.style.left=left+'px';
+  var fit=left+ex.scrollWidth<=inp.clientWidth-8;wrap.closest('.fg').classList.toggle('ex-in',fit);
+}
+window.addEventListener('resize',function(){placeEx();});
+function showInstall(){try{return !(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches);}catch(e){return true;}}
 function vModal(){
   var m=S.modal;if(!m)return '';
   if(m==='install'){
@@ -1588,7 +1601,7 @@ function vModal(){
       '<div class="fg full"><label class="lb" for="myUrl">또는 링크</label><input id="myUrl" class="field" value="'+esc(mv.url)+'" placeholder="https://"></div>'+
       '<div class="fg full"><label class="lb" for="myDesc">한 줄 설명 (선택)</label><input id="myDesc" class="field" value="'+esc(mv.desc)+'" placeholder="언제 쓰는 자료인지"></div>'+
       '<div class="fg full"><label class="chk"><input id="myDoc" type="checkbox"'+(mv.doctor?' checked':'')+'> 원장님께 보여드려도 돼요 (제안서에 담기 가능)</label></div>'+
-      '<div class="fg full"><div class="mine-note">'+(isOfficeAcct()?'✏️ 사무소 자료는 이 사무소명으로 로그인한 사람 모두가 보고 고칠 수 있어요. 개인 정보는 넣지 마세요. 관리자는':'✏️ 내 자료는 나만 볼 수 있어요. 다만 관리자는')+' 자료 이름과 사용 횟수를 볼 수 있고, 좋은 자료는 공식 자료로 올려 함께 쓸 수 있어요.</div></div></div>');
+      '<div class="fg full"><div class="mine-note">'+(isOfficeAcct()?'✏️ 사무소 자료는 이 사무소명으로 로그인한 사람 모두가 보고 고칠 수 있어요. 개인 정보는 넣지 마세요. 관리자는 자료 이름을 볼 수 있습니다.':'✏️ 내 자료는 나만 볼 수 있어요. 다만 관리자는 자료 이름을 볼 수 있습니다.')+'</div></div></div>');
   }
   if(m==='script'){
     var sc=S.edit?S.scripts.filter(function(x){return x.id===S.edit;})[0]:null;
@@ -1663,7 +1676,7 @@ function render(){
   var hd=app.querySelector('header.top');document.documentElement.style.setProperty('--hh',(hd?hd.offsetHeight:0)+'px');
   if(S.modal&&keep){Object.keys(keep).forEach(function(id){var el=document.getElementById(id);if(el)el.value=keep[id];});}
   stripFx();
-  syncFrames();setTimeout(syncFrames,450);
+  syncFrames();setTimeout(syncFrames,450);placeEx();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeEx);
   if(fid){var el=document.getElementById(fid);if(el){el.focus();if(sel){try{el.setSelectionRange(sel[0],sel[1]);}catch(e){}}}}
 }
 
