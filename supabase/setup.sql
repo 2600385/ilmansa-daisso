@@ -296,13 +296,18 @@ language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.profiles where id = (select auth.uid()) and emp_no like 'ofc%');
 $$;
 grant execute on function public.is_office() to authenticated;
+create or replace function public.my_item_count() returns bigint
+language sql stable security definer set search_path = '' as $$
+  select count(*) from public.tools where owner_id = (select auth.uid());
+$$;
+grant execute on function public.my_item_count() to authenticated;
 
 drop policy if exists "로그인한 사람 조회" on public.tools;
 create policy "로그인한 사람 조회" on public.tools for select to authenticated
   using ((owner_id is null and (active or public.is_admin())) or owner_id = (select auth.uid()) or public.is_admin());
 create policy "내 자료 등록" on public.tools for insert to authenticated
   with check (owner_id = (select auth.uid()) and is_month = false
-              and (select count(*) from public.tools x where x.owner_id = (select auth.uid())) < 30);
+              and public.my_item_count() < 30);
 create policy "내 자료 수정" on public.tools for update to authenticated
   using (owner_id = (select auth.uid())) with check (owner_id = (select auth.uid()) and is_month = false);
 create policy "내 자료 삭제" on public.tools for delete to authenticated using (owner_id = (select auth.uid()));
