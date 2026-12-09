@@ -749,3 +749,16 @@ button.ic:hover{border-color:var(--navy)}
 .login-help{margin:10px 0 0;text-align:center;font-size:12px;color:#B4BDCB}
 
 #empId::placeholder{font-size:14px}
+/* 어디 가세요 줄 오른쪽: 즐겨찾기만(연노랑) · 내 자료(연보라) */
+.fgroup.place{flex-wrap:wrap}
+.qk{margin-left:auto;display:flex;gap:8px;align-items:center;padding:0 4px}
+.qk .q{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;border:1.5px solid;white-space:nowrap;cursor:pointer}
+.qk .fav{border-color:#F1D27A;background:#FFFBEB;color:#8A6400}.qk .fav.on{background:#F7CF4A;border-color:#F7CF4A;color:#4A3600}
+.qk .mine{border-color:#C9BDF5;background:#F6F4FF;color:#5B4BC4}.qk .mine.on{background:#5B4BC4;border-color:#5B4BC4;color:#FFFFFF}
+.qk .n{font-weight:500;opacity:.75}
+/* 오른쪽 아래: 앱 설치 + 제안 바구니 세트 */
+.bk-dock{position:fixed;right:24px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;align-items:center}
+.bk-dock .bk-pill{position:static}
+.dock-app{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.95);border:1px solid #C9D3E3;color:#6B7A90;font:inherit;font-size:13px;box-shadow:0 6px 18px rgba(31,42,68,.08);cursor:pointer}
+.dock-app b{color:#2E4A78}
+@media (max-width:640px){.qk{margin-left:0;width:100%;padding:4px 0 0}.dock-app span,.bk-dock .bk-pill span{display:none}.bk-dock{right:16px}}

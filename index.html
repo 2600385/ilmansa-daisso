@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="manifest" href="/icons/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="일만사 다있소">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2E4A78">
 <title>일만사 다있소</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
@@ -759,6 +765,19 @@ button.ic:hover{border-color:var(--navy)}
 .login-help{margin:10px 0 0;text-align:center;font-size:12px;color:#B4BDCB}
 
 #empId::placeholder{font-size:14px}
+/* 어디 가세요 줄 오른쪽: 즐겨찾기만(연노랑) · 내 자료(연보라) */
+.fgroup.place{flex-wrap:wrap}
+.qk{margin-left:auto;display:flex;gap:8px;align-items:center;padding:0 4px}
+.qk .q{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 16px;font:inherit;font-size:14px;font-weight:700;border:1.5px solid;white-space:nowrap;cursor:pointer}
+.qk .fav{border-color:#F1D27A;background:#FFFBEB;color:#8A6400}.qk .fav.on{background:#F7CF4A;border-color:#F7CF4A;color:#4A3600}
+.qk .mine{border-color:#C9BDF5;background:#F6F4FF;color:#5B4BC4}.qk .mine.on{background:#5B4BC4;border-color:#5B4BC4;color:#FFFFFF}
+.qk .n{font-weight:500;opacity:.75}
+/* 오른쪽 아래: 앱 설치 + 제안 바구니 세트 */
+.bk-dock{position:fixed;right:24px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:10px;align-items:center}
+.bk-dock .bk-pill{position:static}
+.dock-app{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.95);border:1px solid #C9D3E3;color:#6B7A90;font:inherit;font-size:13px;box-shadow:0 6px 18px rgba(31,42,68,.08);cursor:pointer}
+.dock-app b{color:#2E4A78}
+@media (max-width:640px){.qk{margin-left:0;width:100%;padding:4px 0 0}.dock-app span,.bk-dock .bk-pill span{display:none}.bk-dock{right:16px}}
 </style>
 </head>
 <body>
@@ -1045,8 +1064,10 @@ function vTools(){
   [{id:'all',label:'전체',c:'#8C99B3'}].concat(PLACES).forEach(function(p){var on=p.id===S.place&&!S.favOnly;
     var n=activeTools().filter(function(t){return !t.owner&&inPlace(t,p.id);}).length;
     h+='<button type="button" class="tab'+(on?' on':'')+'" data-act="place" data-v="'+p.id+'" aria-pressed="'+on+'"><span class="dot" style="background:'+p.c+'" aria-hidden="true"></span>'+p.label+'<span class="n">'+n+'</span></button>';});
+  h+='<span class="qk"><button type="button" class="q fav'+(S.favOnly?' on':'')+'" data-act="favOnly" aria-pressed="'+S.favOnly+'">★ 즐겨찾기만</button>'+
+     (canMine()?'<button type="button" class="q mine'+(S.need==='mine'&&!S.favOnly?' on':'')+'" data-act="need" data-v="mine">✏️ '+mineLbl()+' <span class="n">'+S.tools.filter(function(t){return t.owner;}).length+'</span></button>':'')+'</span>';
   h+='</div><div class="fgroup" role="group" aria-label="뭐가 필요하세요?"><span class="flab">뭐가 필요하세요?</span>';
-  NEEDS.forEach(function(n){if(n.mine&&!canMine())return;var on=n.id===S.need&&!S.favOnly;
+  NEEDS.forEach(function(n){if(n.mine)return;var on=n.id===S.need&&!S.favOnly;
     var cnt=n.id==='script'?S.scripts.length:n.id==='contact'?S.contacts.length:activeTools().filter(function(t){return inNeed(t,n.id)&&inPlace(t,S.place);}).length;
     h+='<button type="button" class="tab'+(on?' on':'')+'" data-act="need" data-v="'+n.id+'" aria-pressed="'+on+'">'+(n.phone?I.phone:'<span class="dot" style="background:'+n.c+'" aria-hidden="true"></span>')+(n.sub?'<span class="tw">'+n.label+'<small>'+n.sub+'</small></span>':n.label)+'<span class="n">'+cnt+'</span></button>';});
   h+='</div></div>';
@@ -1054,7 +1075,7 @@ function vTools(){
   h+='</section>';
   h+='<section class="req"><div><div style="font-weight:700">찾는 툴이 없나요? <span style="font-size:13px;font-weight:500;color:#9AA5B5;margin-left:6px">· 담당 이혜선 CM</span></div><div class="muted" style="font-size:14px">필요한 툴이나 자료를 알려주시면 다음 달 공략 툴로 만들어 올려드립니다.</div></div>'+
      '<button type="button" class="btn btn-primary" data-act="openReq">툴 요청하기</button></section>';
-  if(showInstall())h+='<button type="button" class="inst-card" data-act="installHelp"><span class="inst-ic" aria-hidden="true">📱</span><span><b>휴대폰에 앱처럼 설치하기</b><small>휴대폰에 앱 설치해두면 필요한 자료를 빠르게 찾을 수 있습니다.</small></span><span class="x">방법 보기 ›</span></button>';
+  if(false)h+='<button type="button" class="inst-card" data-act="installHelp"><span class="inst-ic" aria-hidden="true">📱</span><span><b>휴대폰에 앱처럼 설치하기</b><small>휴대폰에 앱 설치해두면 필요한 자료를 빠르게 찾을 수 있습니다.</small></span><span class="x">방법 보기 ›</span></button>';
   h+='</div>';
   return h+vBasketBar();
 }
@@ -1074,7 +1095,7 @@ function vResults(){
     if(parts.length===2&&parts[0]==='전체'&&parts[1]==='전체')parts=['전체'];label=esc(parts.join(' · '))+(q?' · "'+esc(S.q.trim())+'" 검색':'')+' · '+list.length+'개';
   }
   h+='<div class="list-h"><span class="muted" style="font-size:14px">'+label+'</span>'+
-     '<button type="button" class="simple-sw fav'+(S.favOnly?' on':'')+'" data-act="favOnly" aria-pressed="'+S.favOnly+'"><span class="st" aria-hidden="true">★</span>즐겨찾기만<span class="knob" aria-hidden="true"></span></button>'+
+     
      '<span class="vsw" role="group" aria-label="보기 방식"><button type="button" data-act="view" data-v="card" class="'+(S.view!=='list'?'on':'')+'" aria-pressed="'+(S.view!=='list')+'" title="카드형">'+IC_GRID+'</button><button type="button" data-act="view" data-v="list" class="'+(S.view==='list'?'on':'')+'" aria-pressed="'+(S.view==='list')+'" title="한 줄형">'+IC_LIST+'</button></span>'+'</div>';
   if(S.need==='mine'&&!S.favOnly)h+=vMineHead();
   if(idle){
@@ -1184,7 +1205,8 @@ async function loadThumbs(list){
 /* 제안서: 담았을 때만 아래 막대로 나타남. ① 이름 ② 이름 … */
 function vBasketBar(){
   var n=S.basket.length,prev=S.bkLast==null?n:S.bkLast;S.bkLast=n;
-  if(!n)return '<div class="bk-pill" role="note">'+I.bag+'<b>제안 바구니</b><span>원장님께 보여드릴 자료를 담아보세요</span></div>';
+  var app=showInstall()?'<button type="button" class="dock-app" data-act="installHelp">📱 <b>휴대폰 앱 설치</b><span>필요한 자료를 모바일로 빠르게 ›</span></button>':'';
+  if(!n)return '<div class="bk-dock">'+app+'<div class="bk-pill" role="note">'+I.bag+'<b>제안 바구니</b><span>원장님께 보여드릴 자료를 담아보세요</span></div></div>';
   var h='<div class="basket-bar'+(prev===0?' open':'')+'"><div class="wrap"><div class="bk-line">'+
     '<span class="bk-title">'+I.bag+'제안 바구니 <span class="bk-cnt'+(n!==prev?' pop':'')+'">'+n+'</span></span><ol class="bk-items">';
   S.basket.forEach(function(id,i){var t=byId(id);if(!t)return;

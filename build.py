@@ -20,6 +20,12 @@ body = '''<div id="app"></div>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="manifest" href="/icons/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="일만사 다있소">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2E4A78">
 ''' + head + '''
 </head>
 <body>
