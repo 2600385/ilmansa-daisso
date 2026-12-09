@@ -353,7 +353,7 @@ function vRow(t){
 /* 내 자료: 올리기 버튼 + 내 연락처 */
 function vMineHead(){
   var mc=S.contacts.filter(function(c){return c.owner===S.uid;});
-  var h='<div class="mine-head"><button type="button" class="mine-add" data-act="myNew">+ '+mineLbl()+' 올리기<small>PDF·이미지·HTML·링크 · '+(isOfficeAcct()?'이 사무소로 로그인한 사람만 보여요':'나만 보여요')+'</small></button>'+
+  var h='<div class="mine-head"><button type="button" class="mine-add" data-act="myNew">+ '+mineLbl()+' 올리기<small>PDF·이미지·HTML·링크 · '+(isOfficeAcct()?'사무소 공유':'나만 보여요')+'</small></button>'+
     '<button type="button" class="mine-add" data-act="myCNew">+ 내 연락처 추가<small>자주 거는 번호 · '+(isOfficeAcct()?'사무소 공유':'나만 보여요')+'</small></button></div>';
   if(mc.length)h+='<section class="cfound" style="margin:0 0 16px"><h3>'+I.phone+'내 연락처 '+mc.length+'건</h3><div class="tbl-box"><table class="ctbl" style="min-width:560px"><tbody>'+
     mc.map(function(c){var tel=String(c.tel||'');return '<tr><td style="font-weight:700">'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td class="ctel"><a href="tel:'+esc(tel.replace(/[^0-9+]/g,''))+'">'+esc(tel)+'</a></td><td style="white-space:nowrap;text-align:right"><button type="button" class="lnk-s" data-act="myCEdit" data-v="'+c.id+'">수정</button> <button type="button" class="lnk-s" data-act="delAsk" data-v="contact:'+c.id+'">삭제</button></td></tr>';}).join('')+'</tbody></table></div></section>';
