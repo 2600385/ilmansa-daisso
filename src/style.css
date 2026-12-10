@@ -851,3 +851,16 @@ button.bk-pill{pointer-events:auto}
 .pc-gate .muted{font-size:14px;line-height:1.6}
 .pc-gate .cl-btns{margin-top:6px}
 #fpool iframe{background:#fff}
+/* 모바일 필터: 칸 작게, 촘촘하게 */
+@media (max-width:640px){
+ .filters{gap:8px}
+ .fgroup{gap:5px;padding:8px;border-radius:14px}
+ .fgroup .flab{width:100%;padding:0 4px 2px;margin:0;font-size:12.5px;align-self:auto}
+ .fgroup .tab,.fgroup.place .tab{min-height:34px;padding:0 11px;font-size:13.5px;font-weight:600;border-radius:9px;gap:6px}
+ .fgroup.place .tab{font-weight:700}
+ .tab .n{font-size:11.5px}
+ .tab .dot{width:6px;height:6px}
+ .tab svg{width:14px;height:14px}
+ .qk{gap:6px;padding:2px 0 0}
+ .qk .q{padding:6px 12px;font-size:12.5px;border-width:1px}
+}
