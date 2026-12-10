@@ -816,3 +816,12 @@ button.bk-pill{pointer-events:auto}
  .bk-dock .bk-pill{padding:11px 16px}
  .bk-dock .dock-app,.bk-dock .bk-pill{justify-content:center;min-width:104px}
 }
+/* 모바일: 더 작고 투명하게 */
+@media (max-width:640px){
+ .bk-dock{gap:6px}
+ .bk-dock .dock-app,.bk-dock .bk-pill{min-width:0;background:rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 3px 10px rgba(31,42,68,.06)}
+ .bk-dock .dock-app{padding:5px 11px;font-size:12px}
+ .bk-dock .dock-app .sm{font-size:12px}
+ .bk-dock .bk-pill{padding:8px 13px}
+ .bk-dock .bk-pill .sm{font-size:13.5px}
+}
