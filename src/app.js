@@ -1250,7 +1250,7 @@ document.addEventListener('submit',async function(e){
 (function(){var last=0;
   function check(){if(document.visibilityState!=='visible')return;var now=Date.now();if(now-last<10000)return;last=now;
     fetch('/?bv='+now,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-      var m=t.match(/var BUILD='(\w+)'/);if(m&&typeof BUILD!=='undefined'&&m[1]!==BUILD&&S.mode!=='clinic')location.reload();
+      var m=t.match(/var BUILD='(\w+)'/);if(m&&typeof BUILD!=='undefined'&&m[1]!==BUILD&&S.mode!=='clinic'){var k='daisso_rl_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){return;}location.reload();}
     }).catch(function(){});}
   document.addEventListener('visibilitychange',check);window.addEventListener('focus',check);window.addEventListener('pageshow',check);
 })();
