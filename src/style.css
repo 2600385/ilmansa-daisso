@@ -23,7 +23,7 @@ h1,h2,h3{text-wrap:balance}
 .logo{margin:0;font-weight:900;letter-spacing:-1.5px;color:var(--navy);line-height:1.1}
 .logo .ss{position:relative;display:inline-block}
 .logo .ss .top{display:inline-block;clip-path:inset(-30% -30% 37.5% -30%)}
-.logo .ss .bot{position:absolute;left:0;top:0;clip-path:inset(62.5% -30% -30% -30%);transform-origin:50% 82%;animation:wig 2.4s ease-in-out infinite}
+.logo .ss .bot{position:absolute;left:0;top:0;clip-path:inset(62.5% -30% -30% -30%);transform-origin:50% 82%;animation:wig 1.7s ease-in-out infinite}
 @keyframes wig{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg) translateY(-1px)}}
 .rainbow{width:140px;height:5px;border-radius:3px;background:linear-gradient(90deg,#FFB7D5,#FFD8B5,#FFE9A8,#BDF0D6,#B4DAFF,#D6C9FF)}
 
@@ -799,3 +799,6 @@ button.ic:hover{border-color:var(--navy)}
 @keyframes hop{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-4px)}40%{transform:translateY(1px)}}
 @media (prefers-reduced-motion:reduce){.btn.bounce i{animation:none}}
 .btn.bounce{gap:0}
+
+button.bk-pill{font:inherit;font-size:13.5px;cursor:pointer;text-align:left;transition:background .15s,box-shadow .15s}
+button.bk-pill:hover{background:#FFF7F2;box-shadow:0 8px 20px rgba(194,65,12,.12)}

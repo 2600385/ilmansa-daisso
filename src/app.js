@@ -235,7 +235,7 @@ function vLogin(){
     (S.loginErr?'<div role="alert" style="color:var(--warn);font-size:14px;font-weight:700;text-align:center">'+esc(S.loginErr)+'</div>':'')+
     '<button class="btn btn-primary" type="submit" style="min-height:54px;font-size:19px"'+(S.busy?' disabled':'')+'>'+(S.busy?'들어가는 중…':'들어가기')+'</button>'+
     '<p style="margin:4px 0 0;font-size:14px;color:var(--sub);text-align:center">일만사·웰체크 업무에 필요한 자료, 여기서 바로 찾아 쓰세요.</p>'+
-    '<p class="login-help">로그인 문의는 이혜선 CM</p>'+
+    '<p class="login-help">로그인 문의 · 경인1사무소 이혜선 CM</p>'+
     (LIVE?'':'<div style="font-size:12px;color:var(--warn);text-align:center">미리보기 모드: 아무 사번이나 넣어도 들어가지고, 저장되지 않습니다.</div>')+
   '</form></div>';
 }
@@ -421,7 +421,7 @@ async function loadThumbs(list){
 function vBasketBar(){
   var n=S.basket.length,prev=S.bkLast==null?n:S.bkLast;S.bkLast=n;
   var app=showInstall()?'<button type="button" class="dock-app" data-act="installHelp"><img src="/icons/icon-192.png" alt="" class="dock-ico"><b>휴대폰 앱 설치</b><span>필요한 자료, 모바일로 바로바로 찾아보세요 ›</span></button>':'';
-  if(!n)return '<div class="bk-dock">'+app+'<div class="bk-pill" role="note">'+I.bag+'<b>제안 바구니</b><span>원장님께 보여드릴 자료를 담아보세요</span></div></div>';
+  if(!n)return '<div class="bk-dock">'+app+'<button type="button" class="bk-pill" data-act="mode" data-v="clinic" aria-label="제안서 화면으로">'+I.bag+'<b>제안 바구니</b><span>원장님께 보여드릴 자료를 담아보세요</span></button></div>';
   if(app)app='<div class="bk-dock solo">'+app+'</div>';
   var h=app+'<div class="basket-bar'+(prev===0?' open':'')+'"><div class="wrap"><div class="bk-line">'+
     '<span class="bk-title">'+I.bag+'제안 바구니 <span class="bk-cnt'+(n!==prev?' pop':'')+'">'+n+'</span></span><ol class="bk-items">';
