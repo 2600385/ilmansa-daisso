@@ -1246,8 +1246,6 @@ document.addEventListener('submit',async function(e){
   catch(e){console.error(e);S.uid=null;}
   S.boot=false;render();
 })();
-})();
-
 /* 홈 화면 앱은 다시 열어도 예전 화면이 남아 있어서, 다시 볼 때 새 버전이 있으면 자동으로 새로고침 */
 (function(){var last=0;
   function check(){if(document.visibilityState!=='visible')return;var now=Date.now();if(now-last<10000)return;last=now;
@@ -1255,4 +1253,5 @@ document.addEventListener('submit',async function(e){
       var m=t.match(/var BUILD='(\w+)'/);if(m&&typeof BUILD!=='undefined'&&m[1]!==BUILD&&S.mode!=='clinic')location.reload();
     }).catch(function(){});}
   document.addEventListener('visibilitychange',check);window.addEventListener('focus',check);window.addEventListener('pageshow',check);
+})();
 })();
