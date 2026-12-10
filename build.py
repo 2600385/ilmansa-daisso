@@ -3,6 +3,9 @@ import pathlib
 root = pathlib.Path(__file__).parent
 css = (root / 'src/style.css').read_text()
 js = (root / 'src/app.js').read_text()
+import hashlib
+BUILD = hashlib.md5((css + js).encode()).hexdigest()[:10]
+js = "var BUILD='" + BUILD + "';\n" + js
 head = '''<title>일만사 다있소</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
