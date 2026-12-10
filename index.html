@@ -1608,7 +1608,7 @@ function placeEx(){
 }
 function dockUp(){var d=document.querySelector('.bk-dock.solo'),b=document.querySelector('.basket-bar');if(d&&b)d.style.bottom=(b.offsetHeight+10)+'px';}
 window.addEventListener('resize',function(){placeEx();dockUp();});
-function showInstall(){try{return !(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches);}catch(e){return true;}}
+function showInstall(){return true;}
 function vModal(){
   var m=S.modal;if(!m)return '';
   if(m==='install'){
