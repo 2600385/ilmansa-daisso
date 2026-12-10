@@ -53,8 +53,8 @@ var REQ_STATUS=['접수','만드는 중','올림'];
    ===================================================================== */
 /* 교육자료는 DB의 종류 목록을 바꾸지 않으려고 kind='notice' + places에 '_edu'로 저장합니다 */
 var EDU_TAG='_edu';
-function toTool(r){var pl=r.places||[],edu=pl.indexOf(EDU_TAG)>=0,tg=pl.filter(function(x){return x!==EDU_TAG;});if(edu&&tg.indexOf('ref')<0)tg.push('ref');return {owner:r.owner_id||null,id:r.id,name:r.name,kind:edu?'notice':r.kind,tags:tg,month:!!r.is_month,doctor:!!r.for_doctor,url:r.url||'',file:r.file_path||'',desc:r.description||'',pub:r.doctor_desc||'',src:r.source||'',by:r.made_by||'',sort:r.sort||0,active:r.active!==false};}
-function fromTool(t){var o=fromTool0(t);if(t.owner)o.owner_id=t.owner;return o;}
+function toTool(r){var pl=r.places||[],edu=pl.indexOf(EDU_TAG)>=0,tg=pl.filter(function(x){return x!==EDU_TAG;});if(edu&&tg.indexOf('ref')<0)tg.push('ref');return {owner:r.owner_id||null,id:r.id,name:r.name,kind:edu?'notice':r.kind,tags:tg,month:!!r.is_month,doctor:!!r.for_doctor,pc:!!r.pc_only,url:r.url||'',file:r.file_path||'',desc:r.description||'',pub:r.doctor_desc||'',src:r.source||'',by:r.made_by||'',sort:r.sort||0,active:r.active!==false};}
+function fromTool(t){var o=fromTool0(t);if(S.hasPc)o.pc_only=!!t.pc;if(t.owner)o.owner_id=t.owner;return o;}
 function fromTool0(t){var edu=t.kind==='edu';return {name:t.name,kind:edu?'notice':t.kind,places:edu?t.tags.concat([EDU_TAG]):t.tags,is_month:t.month,for_doctor:t.doctor,url:t.url||null,file_path:t.file||null,description:t.desc,doctor_desc:t.pub,source:t.src||null,made_by:t.by,sort:t.sort||0,active:t.active!==false,updated_at:new Date().toISOString()};}
 function toScript(r){return {id:r.id,stage:r.stage,type:r.type,title:r.title,text:r.body||'',tool:r.tool_id||null,sort:r.sort||0};}
 function toContact(r){return {owner:r.owner_id||null,id:r.id,topic:r.topic,dept:r.dept||'',tel:r.tel||'',tags:r.places||[],sort:r.sort||0};}
@@ -88,7 +88,7 @@ var live={
       live.sb.from('favorites').select('tool_id')
     ]);
     var tr0=must(r[0]);
-    return {myOk:!!(tr0[0]&&('owner_id' in tr0[0])),tools:tr0.map(toTool),scripts:must(r[1]).map(toScript),contacts:must(r[2]).map(toContact),favs:must(r[3]).map(function(x){return x.tool_id;})};
+    return {hasPc:!!(tr0[0]&&('pc_only' in tr0[0])),myOk:!!(tr0[0]&&('owner_id' in tr0[0])),tools:tr0.map(toTool),scripts:must(r[1]).map(toScript),contacts:must(r[2]).map(toContact),favs:must(r[3]).map(function(x){return x.tool_id;})};
   },
   setFav:async function(id,on){if(on)must(await live.sb.from('favorites').insert({tool_id:id}));else must(await live.sb.from('favorites').delete().eq('tool_id',id));},
   track:function(type,target){live.sb.from('events').insert({type:type,target:target||null}).then(function(){});},
@@ -520,6 +520,9 @@ function vClinic(){
     if(S.presentUrl&&S.presentBlocked){h+='<div class="present-body"><div class="present-ph blocked"><b style="font-size:22px;color:var(--navy)">'+esc(cleanName(t.name))+'</b>'+
       '<span class="muted">이 사이트는 다른 화면 안에서 열리지 않게 되어 있어요.<br>새 창으로 열어 보여주세요.</span>'+
       '<a class="btn btn-primary" style="min-height:52px;padding:0 28px;font-size:17px" href="'+esc(S.presentUrl)+'" target="_blank" rel="noopener">새 창으로 열기 '+I.arrow+'</a></div></div>';}
+    else if(S.presentUrl&&pcGate(t)){h+='<div class="present-body"><div class="present-ph pc-gate"><span class="pc-ic">🖥️</span><b>'+esc(cleanName(t.name))+'</b>'+
+      '<span class="muted">PC 화면용 자료예요.<br>휴대폰을 가로로 돌리거나, PC·태블릿으로 보여주세요.</span>'+
+      '<div class="cl-btns"><button type="button" class="btn btn-line" data-act="pcScale" data-v="'+t.id+'">축소해서 보기</button><a class="btn btn-primary" href="'+esc(S.presentUrl)+'" target="_blank" rel="noopener">새 창으로 '+I.arrow+'</a></div></div></div>';}
     else if(S.presentUrl){h+='<div class="present-frame present-slot" id="pslot"></div>';}
     else{h+='<div class="present-body"><div class="present-ph"><b style="font-size:20px;color:var(--navy)">'+esc(t.name)+'</b>'+
       '<span class="muted">'+(S.presentLoading?'여는 중…':LIVE?'아직 주소나 파일이 등록되지 않은 자료예요. 관리자 화면에서 등록해 주세요.':'미리보기 모드라 실제 툴은 열리지 않아요. 운영 버전에서는 이 자리에 툴이 화면 가득 열립니다.')+'</span></div></div>';}
@@ -832,6 +835,7 @@ function vModal(){
       '<div class="fg full"><span class="lb">어디 갈 때 쓰나요? (여러 개 선택)</span><div class="checks">'+placeOptions(v.tags)+'</div></div>'+
       '<div class="fg full"><div class="checks"><label class="chk"><input id="fMonth" type="checkbox"'+(v.month?' checked':'')+'> 이달의 주요 이슈에 올리기</label>'+
       '<label class="chk"><input id="fDoc" type="checkbox"'+(v.doctor?' checked':'')+'> 원장님께 보여드려도 돼요 (거래처 모드에 나옴)</label>'+
+      (S.hasPc?'<label class="chk"><input id="fPc" type="checkbox"'+(v.pc?' checked':'')+'> PC 화면용 (휴대폰 제안 모드에서는 안내 먼저)</label>':'')+
       '<label class="chk"><input id="fActive" type="checkbox"'+(v.active?' checked':'')+'> MR 화면에 보이기</label></div></div>'+
       '<div class="fg full"><label class="lb" for="fPub">원장님께 보이는 설명</label><input id="fPub" class="field" value="'+esc(v.pub)+'" placeholder="거래처 모드 카드에 나오는 문장. 비우면 위 설명을 씁니다"></div></div>',true);
   }
@@ -928,7 +932,7 @@ async function afterLogin(uid){
   S.uid=uid;S.place='all';S.need='all';S.favOnly=false;S.q='';
   S.me=await api.profile(uid);
   var d=await api.loadAll();
-  S.myOk=!!d.myOk;S.allTools=d.tools;S.tools=d.tools.filter(function(t){return !t.owner||t.owner===uid;});S.scripts=d.scripts;S.contacts=d.contacts.filter(function(c){return !c.owner||c.owner===uid;});
+  S.myOk=!!d.myOk;S.hasPc=!!d.hasPc;S.allTools=d.tools;S.tools=d.tools.filter(function(t){return !t.owner||t.owner===uid;});S.scripts=d.scripts;S.contacts=d.contacts.filter(function(c){return !c.owner||c.owner===uid;});
   S.favs={};d.favs.forEach(function(id){S.favs[id]=true;});
   try{var b=JSON.parse(sessionStorage.getItem('daisso_basket')||'[]');S.basket=b.filter(function(id){var t=byId(id);return t&&t.doctor;});}catch(e){}
   S.mode='prep';S.page='tools';
@@ -969,18 +973,21 @@ async function canFrame(url){
 /* 제안서 모드: 한 번 연 자료는 지우지 않고 뒤에 숨겨둠 → 다시 돌아오면 보던 자리 그대로 */
 var FRAMES={};
 function framePool(){var p=document.getElementById('fpool');if(!p){p=document.createElement('div');p.id='fpool';document.body.appendChild(p);}return p;}
+function isNarrow(){return window.innerWidth<=640&&window.innerWidth<window.innerHeight;}
+function pcGate(t){return !!(t&&t.pc&&isNarrow()&&!(S.pcOk&&S.pcOk[t.id]));}
 function syncFrames(){
   var pool=framePool(),slot=document.getElementById('pslot'),t=S.present>=0?clinicList()[S.present]:null,cur=null;
   if(slot&&t&&S.presentUrl&&!S.presentBlocked){
     var f=FRAMES[t.id];
     if(!f){f=FRAMES[t.id]={url:S.presentUrl,el:document.createElement('iframe')};f.el.className='pool-frame';f.el.title=t.name;f.el.src=S.presentUrl;pool.appendChild(f.el);}
     var r=slot.getBoundingClientRect();cur=f.el;
-    cur.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;display:block';
+    if(t.pc&&window.innerWidth<=640&&S.pcOk&&S.pcOk[t.id]){var W=1280,k=r.width/W;cur.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+W+'px;height:'+(r.height/k)+'px;transform:scale('+k+');transform-origin:0 0;display:block';}
+    else cur.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;display:block';
   }
   Object.keys(FRAMES).forEach(function(k){if(FRAMES[k].el!==cur)FRAMES[k].el.style.display='none';});
 }
 function clearFrames(){Object.keys(FRAMES).forEach(function(k){FRAMES[k].el.remove();});FRAMES={};}
-window.addEventListener('resize',function(){syncFrames();});
+window.addEventListener('resize',function(){var t=S.present>=0?clinicList()[S.present]:null;if(t&&t.pc&&(!!document.querySelector('.pc-gate'))!==pcGate(t))render();syncFrames();});
 async function showPresent(i){
   var t=clinicList()[i];if(!t)return;
   S.present=i;S.presentUrl='';S.presentBlocked=false;S.presentLoading=true;S.flipAnim=true;render();S.flipAnim=false;
@@ -999,6 +1006,7 @@ document.addEventListener('click',function(e){
   var act=el.getAttribute('data-act'),v=el.getAttribute('data-v');
   if(act==='closeModal'&&(e.target!==el||(el.classList.contains('modal-bg')&&downEl!==el)))return;
   switch(act){
+    case 'pcScale':S.pcOk=S.pcOk||{};S.pcOk[v]=1;break;
     case 'mode':S.mode=v;S.present=-1;S.basketOpen=false;window.scrollTo(0,0);break;
     case 'page':S.page=v;window.scrollTo(0,0);if(v==='admin')loadAdmin();break;
     case 'home':S.mode='prep';S.page='tools';S.present=-1;window.scrollTo(0,0);break;
@@ -1171,7 +1179,7 @@ document.addEventListener('submit',async function(e){
       var old=S.edit?byId(S.edit):null;
       var data={name:name,kind:val('fKind'),src:val('fSrc'),by:old?old.by:'',url:url,file:old&&!url?old.file:'',desc:val('fDesc'),pub:val('fPub'),
         tags:[].slice.call(f.querySelectorAll('input[name=tg]:checked')).map(function(x){return x.value;}),
-        month:checked('fMonth'),doctor:checked('fDoc'),active:checked('fActive'),sort:old?old.sort:S.tools.length+1};
+        month:checked('fMonth'),doctor:checked('fDoc'),pc:S.hasPc?checked('fPc'):!!(old&&old.pc),active:checked('fActive'),sort:old?old.sort:S.tools.length+1};
       S.busy=true;render();
       var saved=await api.saveTool(S.edit,data,file);
       if(S.edit){S.tools=S.tools.map(function(t){return t.id===S.edit?saved:t;});}else{S.tools.push(saved);}

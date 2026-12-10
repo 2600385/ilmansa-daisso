@@ -327,3 +327,5 @@ create policy "내 자료 파일 올리기" on storage.objects for insert to aut
               and (storage.foldername(name))[2] = (select auth.uid())::text);
 create policy "내 자료 파일 삭제" on storage.objects for delete to authenticated
   using (bucket_id = 'files' and (storage.foldername(name))[1] = 'u' and (storage.foldername(name))[2] = (select auth.uid())::text);
+-- PC 화면용 자료 표시 (휴대폰 제안 모드에서 안내를 먼저 보여줌)
+alter table tools add column if not exists pc_only boolean not null default false;

@@ -844,3 +844,10 @@ button.bk-pill{pointer-events:auto}
 .search input:focus,.search input:focus-visible{outline:none;border-color:#9FB4D6;box-shadow:0 0 0 4px rgba(91,155,240,.14)}
 @media (max-width:640px){.search input::placeholder{font-size:13.5px}}
 @media (max-width:360px){.search input::placeholder{font-size:12px}}
+/* PC 화면용 자료: 휴대폰 세로에서는 안내 먼저 */
+.pc-gate{gap:10px;text-align:center}
+.pc-gate .pc-ic{font-size:34px}
+.pc-gate b{font-size:18px;color:var(--navy)}
+.pc-gate .muted{font-size:14px;line-height:1.6}
+.pc-gate .cl-btns{margin-top:6px}
+#fpool iframe{background:#fff}
