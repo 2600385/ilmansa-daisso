@@ -803,3 +803,16 @@ button.ic:hover{border-color:var(--navy)}
 button.bk-pill{font:inherit;font-size:13.5px;cursor:pointer;text-align:left;transition:background .15s,box-shadow .15s}
 button.bk-pill:hover{background:#FFF7F2;box-shadow:0 8px 20px rgba(194,65,12,.12)}
 button.bk-pill{pointer-events:auto}
+
+/* 오른쪽 아래 세트: 조금 더 불투명하게, 모바일은 이모지 + 짧은 이름 */
+.bk-dock .dock-app{background:rgba(255,255,255,.88)}
+.bk-dock .bk-pill{background:rgba(255,255,255,.97)}
+.bk-dock .sm{display:none}
+.bk-dock i.lg{display:inline-flex;font-style:normal}
+@media (max-width:640px){
+ .bk-dock .lg,.bk-dock .dock-ico{display:none!important}
+ .bk-dock .sm{display:inline}
+ .bk-dock .dock-app{padding:8px 14px}
+ .bk-dock .bk-pill{padding:11px 16px}
+ .bk-dock .dock-app,.bk-dock .bk-pill{justify-content:center;min-width:104px}
+}

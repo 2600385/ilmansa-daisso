@@ -229,7 +229,7 @@ function vLogin(){
     '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:6px">'+
       '<h1 class="logo" aria-label="일만사 다있소">'+logo()+'</h1><div class="rainbow" aria-hidden="true"></div>'+
       '<p style="margin:0;font-size:15px;color:var(--muted)"><span class="hl">툴</span> 찾느라 <span class="hl">툴툴</span>대던 날은 이제 끝!</p></div>'+
-    '<div class="fg"><label class="lb" for="empId">사번 또는 사무소명 <span class="emp-ex lbl-ex">예) 사번 or 경인1</span></label><div class="emp-wrap"><input id="empId" class="field" autocomplete="username" placeholder="사번 또는 사무소명을 입력하세요"><span class="emp-ex in-ex" aria-hidden="true">예) 사번 or 경인1</span></div></div>'+
+    '<div class="fg"><label class="lb" for="empId">사번 또는 사무소명</label><div class="emp-wrap"><input id="empId" class="field" autocomplete="username" placeholder="사번 또는 사무소명(예: 경인1)"></div></div>'+
     '<label class="chk"><input id="keep" type="checkbox" checked> 이 기기에서 로그인 유지</label>'+
     (LIVE?'':'<label class="chk"><input id="asAdmin" type="checkbox"> 관리자 화면까지 미리보기 <span class="preview-flag">미리보기 전용</span></label>')+
     (S.loginErr?'<div role="alert" style="color:var(--warn);font-size:14px;font-weight:700;text-align:center">'+esc(S.loginErr)+'</div>':'')+
@@ -420,8 +420,8 @@ async function loadThumbs(list){
 /* 제안서: 담았을 때만 아래 막대로 나타남. ① 이름 ② 이름 … */
 function vBasketBar(){
   var n=S.basket.length,prev=S.bkLast==null?n:S.bkLast;S.bkLast=n;
-  var app=showInstall()?'<button type="button" class="dock-app" data-act="installHelp"><img src="/icons/icon-192.png" alt="" class="dock-ico"><b>휴대폰 앱 설치</b><span>필요한 자료, 모바일로 바로바로 찾아보세요 ›</span></button>':'';
-  if(!n)return '<div class="bk-dock">'+app+'<button type="button" class="bk-pill" data-act="mode" data-v="clinic" aria-label="제안서 화면으로">'+I.bag+'<b>제안 바구니</b><span>원장님께 보여드릴 자료를 담아보세요</span></button></div>';
+  var app=showInstall()?'<button type="button" class="dock-app" data-act="installHelp"><img src="/icons/icon-192.png" alt="" class="dock-ico"><b class="lg">휴대폰 앱 설치</b><b class="sm">📱 앱설치</b><span>필요한 자료, 모바일로 바로바로 찾아보세요 ›</span></button>':'';
+  if(!n)return '<div class="bk-dock">'+app+'<button type="button" class="bk-pill" data-act="mode" data-v="clinic" aria-label="제안서 화면으로"><i class="lg">'+I.bag+'</i><b class="lg">제안 바구니</b><b class="sm">🛍️ 제안</b><span>원장님께 보여드릴 자료를 담아보세요</span></button></div>';
   if(app)app='<div class="bk-dock solo">'+app+'</div>';
   var h=app+'<div class="basket-bar'+(prev===0?' open':'')+'"><div class="wrap"><div class="bk-line">'+
     '<span class="bk-title">'+I.bag+'제안 바구니 <span class="bk-cnt'+(n!==prev?' pop':'')+'">'+n+'</span></span><ol class="bk-items">';
