@@ -802,3 +802,4 @@ button.ic:hover{border-color:var(--navy)}
 
 button.bk-pill{font:inherit;font-size:13.5px;cursor:pointer;text-align:left;transition:background .15s,box-shadow .15s}
 button.bk-pill:hover{background:#FFF7F2;box-shadow:0 8px 20px rgba(194,65,12,.12)}
+button.bk-pill{pointer-events:auto}
