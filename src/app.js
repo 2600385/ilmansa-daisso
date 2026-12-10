@@ -224,14 +224,9 @@ function placeOptions(sel){return PLACES.filter(function(p){return p.id!=='all';
 /* =====================================================================
    화면
    ===================================================================== */
-var GATHER=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
- '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
- '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
- '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',
- '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'];
 function vLogin(){
   return '<div class="login wrap"><form id="loginForm" novalidate>'+
-    '<div class="lg-head">'+'<div class="gather" aria-hidden="true">'+GATHER.map(function(g,i){return '<i style="--x:'+((i-2)*55)+'px;z-index:'+(5-Math.abs(i-2))+'">'+g+'</i>';}).join('')+'</div>'+
+    '<div class="lg-head">'+
       '<h1 class="logo" aria-label="일만사 다있소">'+logo()+'</h1><div class="rainbow" aria-hidden="true"></div>'+
       '<p class="lg-tag"><span class="hl">툴</span> 찾느라 <span class="hl">툴툴</span>대던 날은 이제 끝!</p></div>'+
     '<div class="fg lg-field"><label class="lb" for="empId">사번 또는 사무소명</label><div class="emp-wrap"><input id="empId" class="field" autocomplete="username" placeholder="사번 또는 사무소명(예: 경인1)"></div><p class="lg-hint"><b>담당자·CM</b>은 사번, <b>소장님</b>은 사무소명으로 로그인</p></div>'+
