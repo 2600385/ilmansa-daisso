@@ -777,10 +777,9 @@ function vModal(){
   if(m==='install'){
     return '<div class="modal-bg" data-act="closeModal"><div class="modal inst-m" role="dialog" aria-modal="true" aria-labelledby="inT"><div class="inst-top"><h2 id="inT">📱 앱처럼 설치하기</h2><button type="button" class="inst-x" data-act="closeModal" aria-label="닫기">✕</button></div>'+
       '<div class="inst-hero"><div class="inst-app"><span class="inst-ico"><img src="/icons/icon-192.png" alt=""></span><b>일만사 다있소</b></div><p>설치하면 휴대폰 홈 화면에 <b>이 아이콘</b>이 생겨요.<br>누르면 앱처럼 바로 열립니다.</p></div>'+
-      '<h3>🍎 아이폰 (Safari)</h3><ol><li>아래 <b>공유 버튼</b>(네모에서 위로 화살표)을 눌러요</li><li>아래로 내려 <b>"홈 화면에 추가"</b>를 눌러요</li><li><b>추가</b>를 누르면 완료</li></ol>'+
-      '<h3>🤖 안드로이드 (Chrome)</h3><ol><li>오른쪽 위 <b>점 3개(⋮)</b> 메뉴를 눌러요</li><li><b>"앱 설치"</b> 또는 <b>"홈 화면에 추가"</b>를 눌러요</li><li><b>설치</b>를 누르면 완료</li></ol>'+
-      '<p class="tip">💡 이미 추가했는데 아이콘이나 이름이 예전 그대로라면, 기존 아이콘을 지우고 다시 추가해 보세요.</p>'+
-      '<div style="display:flex;justify-content:flex-end"><button type="button" class="btn btn-primary" data-act="closeModal">확인</button></div></div></div>';
+      '<div class="inst-cols"><div><h3>🍎 아이폰 (Safari)</h3><ol><li>아래 <b>공유 버튼</b>(네모에서 위로 화살표)을 눌러요</li><li>아래로 내려 <b>"홈 화면에 추가"</b>를 눌러요</li><li><b>추가</b>를 누르면 완료</li></ol></div>'+
+      '<div><h3>🤖 안드로이드 (Chrome)</h3><ol><li>오른쪽 위 <b>점 3개(⋮)</b> 메뉴를 눌러요</li><li><b>"앱 설치"</b> 또는 <b>"홈 화면에 추가"</b>를 눌러요</li><li><b>설치</b>를 누르면 완료</li></ol></div></div>'+
+      '<div class="inst-foot"><p class="tip">💡 아이콘이 예전 그대로면 지우고 다시 추가해 보세요.</p><button type="button" class="btn btn-primary" data-act="closeModal">확인</button></div></div></div>';
   }
   if(m==='req'){
     return modalWrap('reqForm','툴 요청하기','<p class="muted" style="margin:0;font-size:14px">요청은 사무소 단위로만 모아 봅니다. 이름은 관리자에게 보이지 않아요.</p>'+

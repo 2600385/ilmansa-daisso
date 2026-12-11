@@ -967,3 +967,16 @@ button.bk-pill{pointer-events:auto}
  .bk-dock .dock-app:hover,.bk-dock .bk-pill:hover{background:rgba(255,255,255,.85)}
 }
 @media (min-width:641px){.bk-dock .bk-pill{background:rgba(255,255,255,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}.bk-dock .dock-app{background:rgba(255,255,255,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+/* 설치 팝업: 화면 안에 다 들어오게 */
+.modal.inst-m{max-height:calc(100dvh - 32px);gap:10px;padding:20px 22px}
+.inst-m .inst-top{margin-bottom:4px}
+.inst-hero{padding:12px 16px;gap:16px}
+.inst-ico{width:60px;height:60px;border-radius:15px}
+.inst-hero p{font-size:14px;line-height:1.6}
+.inst-cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.inst-m h3{margin:6px 0 2px;font-size:14.5px}
+.inst-m ol{font-size:13.5px;line-height:1.65;padding-left:18px}
+.inst-foot{display:flex;align-items:center;gap:12px;margin-top:4px}
+.inst-foot .tip{flex:1;margin:0;padding:8px 12px;font-size:12.5px}
+.inst-foot .btn{flex:none;min-height:42px}
+@media (max-width:560px){.inst-cols{grid-template-columns:1fr}.inst-foot{flex-direction:column;align-items:stretch}}
