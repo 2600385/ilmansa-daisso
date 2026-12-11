@@ -897,13 +897,25 @@ button.bk-pill{pointer-events:auto}
 .login form .btn-primary{margin-top:14px}
 .lg-sub{margin:20px 0 0;font-size:14px;line-height:1.6;color:var(--sub);text-align:center}
 .login form .login-help{margin-top:22px;padding-top:16px;border-top:1px solid #EEF1F6}
+/* PC 오른쪽 아래: 이름은 크게, 설명은 아랫줄 작은 글씨 (폭 줄임) */
+@media (min-width:641px){
+ .bk-dock,.bk-dock.solo{width:max-content;align-items:stretch}
+ .bk-dock .dock-app,.bk-dock .bk-pill{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:1px;align-items:center;justify-items:start;text-align:left;width:auto;border-radius:16px}
+ .bk-dock .dock-app{padding:8px 16px 8px 9px}
+ .bk-dock .bk-pill{padding:12px 18px 12px 14px}
+ .bk-dock .dock-ico,.bk-dock .bk-pill i.lg{grid-row:1/3;grid-column:1}
+ .bk-dock .dock-app b.lg,.bk-dock .bk-pill b.lg{grid-column:2;grid-row:1;font-size:14px;line-height:1.3}
+ .bk-dock .bk-pill b.lg{font-size:15px}
+ .bk-dock .dock-app span,.bk-dock .bk-pill span{grid-column:2;grid-row:2;font-size:11.5px;line-height:1.35;color:#9AA5B5;white-space:nowrap}
+ .bk-dock .bk-pill span{color:#A8968C}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='a5753e7bbe';
+var BUILD='3b097642ca';
 (function(){
 "use strict";
 
