@@ -941,3 +941,7 @@ button.bk-pill{pointer-events:auto}
  .bk-dock .dock-app:hover{background:rgba(255,255,255,.95)}
  .bk-dock .bk-pill:hover{background:rgba(255,247,242,.97)}
 }
+@media (min-width:641px){
+ .bk-dock .dock-app span,.bk-dock .dock-app:hover span,.bk-dock .dock-app:focus-visible span{color:#8A97AB}
+ .bk-dock .bk-pill span,.bk-dock .bk-pill:hover span,.bk-dock .bk-pill:focus-visible span{color:#9A8278}
+}
