@@ -941,13 +941,29 @@ button.bk-pill{pointer-events:auto}
 }
 @media (min-width:641px){.bk-dock .dock-app,.bk-dock .bk-pill{width:172px;box-sizing:border-box}.bk-dock,.bk-dock.solo{width:172px}}
 .bk-dock .bk-pill{right:auto;bottom:auto}
+/* PC 최종: 평소엔 이름만, 올린 알약만 왼쪽으로 늘어나며 한 줄 설명 (다른 알약은 그대로) */
+@media (min-width:641px){
+ .bk-dock,.bk-dock.solo{width:auto;align-items:flex-end}
+ .bk-dock .dock-app,.bk-dock .bk-pill{display:inline-flex;flex-direction:row;align-items:center;width:auto;gap:8px;border-radius:999px;position:relative}
+ .bk-dock .dock-app{padding:6px 16px 6px 7px;background:rgba(255,255,255,.6)}
+ .bk-dock .bk-pill{padding:13px 20px;background:rgba(255,255,255,.75)}
+ .bk-dock .dock-app span,.bk-dock .bk-pill span,
+ .bk-dock .dock-app:hover span,.bk-dock .bk-pill:hover span,.bk-dock .dock-app:focus-visible span,.bk-dock .bk-pill:focus-visible span{
+   display:block;position:static;transform:none;padding:0;border-radius:0;background:none;animation:none;pointer-events:none;
+   max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:500;margin-left:-8px;
+   transition:max-width .3s ease,opacity .2s ease,margin .3s ease}
+ .bk-dock .dock-app span{color:#8A97AB}.bk-dock .bk-pill span{color:#9A8278}
+ .bk-dock .dock-app:hover span,.bk-dock .bk-pill:hover span,.bk-dock .dock-app:focus-visible span,.bk-dock .bk-pill:focus-visible span{max-width:320px;opacity:1;margin-left:0}
+ .bk-dock .dock-app:hover{background:rgba(255,255,255,.95)}
+ .bk-dock .bk-pill:hover{background:rgba(255,247,242,.97)}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='53623634a0';
+var BUILD='cbce08a9a6';
 (function(){
 "use strict";
 
