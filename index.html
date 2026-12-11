@@ -1028,13 +1028,17 @@ button.bk-pill{pointer-events:auto}
 @keyframes c1ring{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.75);opacity:0}}
 @keyframes c1glow{0%,100%{box-shadow:0 0 0 4px rgba(238,127,31,.14),0 4px 14px rgba(238,127,31,.3)}50%{box-shadow:0 0 0 6px rgba(238,127,31,.22),0 4px 22px rgba(238,127,31,.5)}}
 @media (prefers-reduced-motion:reduce){.steps:not(.empty) .step:first-child .c,.steps:not(.empty) .step:first-child .c:before,.steps:not(.empty) .step:first-child .c:after{animation:none}}
+/* 1번 후광: 선 고리 없애고 부드럽게 번지는 빛만 */
+.steps:not(.empty) .step:first-child .c:before,.steps:not(.empty) .step:first-child .c:after{display:none}
+.steps:not(.empty) .step:first-child .c{box-shadow:0 0 10px 2px rgba(238,127,31,.18);animation:c1halo 3s ease-in-out infinite}
+@keyframes c1halo{0%,100%{box-shadow:0 0 8px 1px rgba(238,127,31,.14)}50%{box-shadow:0 0 18px 6px rgba(238,127,31,.24)}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='cffcbb2e28';
+var BUILD='3539c9e195';
 (function(){
 "use strict";
 
