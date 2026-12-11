@@ -983,3 +983,6 @@ button.bk-pill{pointer-events:auto}
 .my-tip{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;color:#8A97AB}.my-tip b{color:#5B6B82}
 /* 바구니에 자료가 있을 때(휴대폰 설치만 따로 떠 있을 때)도 올리면 펼쳐지게 */
 @media (min-width:641px){.bk-dock.solo .dock-app:hover,.bk-dock.solo .dock-app:focus-visible{width:auto;max-width:400px}}
+/* 로그인: 배경을 화면 끝까지 채우고(아이폰 상단·가장자리 빈 띠 제거) 카드는 정중앙 */
+.login{position:fixed;inset:0;max-width:none;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;align-items:stretch;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.login>form,.login>.muted{margin:auto}
