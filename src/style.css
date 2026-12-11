@@ -1003,3 +1003,4 @@ button.bk-pill{pointer-events:auto}
 }
 .lg-head{margin-bottom:38px}.lg-sub{margin-top:28px}
 @media (max-width:640px){.lg-head{margin-bottom:40px}.lg-sub{margin-top:32px}}
+.login form .login-help{margin-top:28px;padding-top:0;border-top:0}

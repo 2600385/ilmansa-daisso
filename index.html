@@ -1019,13 +1019,14 @@ button.bk-pill{pointer-events:auto}
 }
 .lg-head{margin-bottom:38px}.lg-sub{margin-top:28px}
 @media (max-width:640px){.lg-head{margin-bottom:40px}.lg-sub{margin-top:32px}}
+.login form .login-help{margin-top:28px;padding-top:0;border-top:0}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='88d096789e';
+var BUILD='775980595f';
 (function(){
 "use strict";
 
@@ -1262,7 +1263,6 @@ function vLogin(){
     (LIVE?'':'<label class="chk"><input id="asAdmin" type="checkbox"> 관리자 화면까지 미리보기 <span class="preview-flag">미리보기 전용</span></label>')+
     (S.loginErr?'<div role="alert" style="color:var(--warn);font-size:14px;font-weight:700;text-align:center">'+esc(S.loginErr)+'</div>':'')+
     '<button class="btn btn-primary" type="submit" style="min-height:54px;font-size:19px"'+(S.busy?' disabled':'')+'>'+(S.busy?'들어가는 중…':'들어가기')+'</button>'+
-    '<p class="lg-sub">일만사·웰체크 업무에 필요한 자료,<br>여기서 바로 찾아 쓰세요.</p>'+
     '<p class="login-help">로그인 문의 · 경인1사무소 이혜선 CM</p>'+
     (LIVE?'':'<div style="font-size:12px;color:var(--warn);text-align:center">미리보기 모드: 아무 사번이나 넣어도 들어가지고, 저장되지 않습니다.</div>')+
   '</form></div>';
