@@ -997,13 +997,15 @@ button.bk-pill{pointer-events:auto}
 .inst-foot .btn{flex:none;min-height:42px}
 @media (max-width:560px){.inst-cols{grid-template-columns:1fr}.inst-foot{flex-direction:column;align-items:stretch}}
 .my-tip{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;color:#8A97AB}.my-tip b{color:#5B6B82}
+/* 바구니에 자료가 있을 때(휴대폰 설치만 따로 떠 있을 때)도 올리면 펼쳐지게 */
+@media (min-width:641px){.bk-dock.solo .dock-app:hover,.bk-dock.solo .dock-app:focus-visible{width:auto;max-width:400px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='b49178c7fc';
+var BUILD='5ccc2bb00c';
 (function(){
 "use strict";
 
@@ -1738,6 +1740,7 @@ function stripFx(){
   if(max<=4)return;
   it.scrollLeft=Math.min(mq.pos,max);
   if(it._mq)return;it._mq=1;
+  mq.hold=it.matches(':hover');
   it.addEventListener('pointerenter',function(){mq.hold=true;});
   it.addEventListener('pointerleave',function(){mq.hold=false;mq.pos=it.scrollLeft;mq.wait=600;});
   it.addEventListener('touchstart',function(){mq.hold=true;},{passive:true});

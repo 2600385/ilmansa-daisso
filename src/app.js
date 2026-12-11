@@ -732,6 +732,7 @@ function stripFx(){
   if(max<=4)return;
   it.scrollLeft=Math.min(mq.pos,max);
   if(it._mq)return;it._mq=1;
+  mq.hold=it.matches(':hover');
   it.addEventListener('pointerenter',function(){mq.hold=true;});
   it.addEventListener('pointerleave',function(){mq.hold=false;mq.pos=it.scrollLeft;mq.wait=600;});
   it.addEventListener('touchstart',function(){mq.hold=true;},{passive:true});

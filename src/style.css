@@ -981,3 +981,5 @@ button.bk-pill{pointer-events:auto}
 .inst-foot .btn{flex:none;min-height:42px}
 @media (max-width:560px){.inst-cols{grid-template-columns:1fr}.inst-foot{flex-direction:column;align-items:stretch}}
 .my-tip{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;color:#8A97AB}.my-tip b{color:#5B6B82}
+/* 바구니에 자료가 있을 때(휴대폰 설치만 따로 떠 있을 때)도 올리면 펼쳐지게 */
+@media (min-width:641px){.bk-dock.solo .dock-app:hover,.bk-dock.solo .dock-app:focus-visible{width:auto;max-width:400px}}
