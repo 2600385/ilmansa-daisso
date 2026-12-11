@@ -1001,3 +1001,5 @@ button.bk-pill{pointer-events:auto}
  .lg-sub{margin-top:24px;font-size:13.5px;line-height:1.55}
  .login form .login-help{margin-top:10px;padding-top:0;border-top:0;font-size:11.5px}
 }
+.lg-head{margin-bottom:38px}.lg-sub{margin-top:28px}
+@media (max-width:640px){.lg-head{margin-bottom:40px}.lg-sub{margin-top:32px}}
