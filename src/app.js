@@ -988,8 +988,12 @@ function syncFrames(){
 }
 function clearFrames(){Object.keys(FRAMES).forEach(function(k){FRAMES[k].el.remove();});FRAMES={};}
 window.addEventListener('resize',function(){var t=S.present>=0?clinicList()[S.present]:null;if(t&&t.pc&&(!!document.querySelector('.pc-gate'))!==pcGate(t))render();syncFrames();});
+function rotHint(){if(S.rotShown||!isNarrow())return;S.rotShown=true;var e=document.createElement('div');e.className='rot-hint';e.innerHTML='<span>📱↻</span> 가로로 돌리면 더 크게 보여요';document.body.appendChild(e);
+  var off=function(){e.classList.add('out');setTimeout(function(){e.remove();},300);window.removeEventListener('resize',chk);};var chk=function(){if(!isNarrow())off();};
+  window.addEventListener('resize',chk);setTimeout(off,3200);}
 async function showPresent(i){
   var t=clinicList()[i];if(!t)return;
+  rotHint();
   S.present=i;S.presentUrl='';S.presentBlocked=false;S.presentLoading=true;S.flipAnim=true;render();S.flipAnim=false;
   if(FRAMES[t.id]){S.presentUrl=FRAMES[t.id].url;S.presentLoading=false;render();return;}
   try{var u=(await openTool(t,true))||'';if(u&&!t.file&&!(await canFrame(u)))S.presentBlocked=true;S.presentUrl=u;}catch(e){fail(e);}
@@ -1041,7 +1045,7 @@ document.addEventListener('click',function(e){
     case 'printAll':var pa=clinicList().filter(isPrintable),allOn=pa.every(function(t){return S.printSel[t.id];});S.printSel={};if(!allOn)pa.forEach(function(t){S.printSel[t.id]=true;});break;
     case 'printGo':doPrint();return;
     case 'addMore':S.modal=null;S.mode='prep';S.page='tools';S.present=-1;window.scrollTo(0,0);say('자료를 더 담은 뒤 아래 "거래처 제안서 모드로"를 누르세요.');break;
-    case 'endVisit':clearFrames();S.basket=[];saveBasket();S.hospital='';S.simple=false;S.present=-1;S.presentUrl='';S.mode='prep';S.basketOpen=false;window.scrollTo(0,0);say('제안서를 비웠어요. 다음 병원 준비하세요.');break;
+    case 'endVisit':clearFrames();S.rotShown=false;S.basket=[];saveBasket();S.hospital='';S.simple=false;S.present=-1;S.presentUrl='';S.mode='prep';S.basketOpen=false;window.scrollTo(0,0);say('제안서를 비웠어요. 다음 병원 준비하세요.');break;
     case 'copy':
       var m=S.scripts.filter(function(x){return x.id===v;})[0];if(!m)break;track('copy',v);
       var fallback=function(){var node=document.getElementById('sc-'+v);if(node){var r=document.createRange();r.selectNodeContents(node);var s=window.getSelection();s.removeAllRanges();s.addRange(r);}say('자동 복사가 막혀서 멘트를 선택해 뒀어요. 길게 눌러 복사하세요.');render();};
