@@ -842,9 +842,9 @@ function vModal(){
     var mt=S.edit?byId(S.edit):null,mv=mt||{name:'',url:'',file:'',desc:'',doctor:true};
     return modalWrap('myForm',mt?'✏️ 내 자료 수정':'✏️ 내 자료 올리기','<div class="form-grid">'+
       '<div class="fg full"><label class="lb" for="myName">이름</label><input id="myName" class="field" value="'+esc(mv.name)+'" placeholder="예: B의원 맞춤 수익 계산표"></div>'+
-      '<div class="fg full"><label class="lb" for="myFile">파일 (PDF·이미지·HTML, 20MB까지)</label><input id="myFile" class="field" type="file" accept=".pdf,.html,.htm,image/*" style="padding:10px">'+
+      '<div class="fg full"><label class="lb" for="myFile">파일 (PDF·이미지·HTML · 10MB, 10개까지)</label><input id="myFile" class="field" type="file" accept=".pdf,.html,.htm,image/*" style="padding:10px">'+
         (mv.file?'<span class="muted" style="font-size:13px">지금 파일: '+esc(mv.file.replace(/^.*\//,'').replace(/^\d+-/,''))+' · 새 파일을 고르면 바뀝니다</span>':'')+'</div>'+
-      '<div class="fg full"><label class="lb" for="myUrl">또는 링크</label><input id="myUrl" class="field" value="'+esc(mv.url)+'" placeholder="https://"></div>'+
+      '<div class="fg full"><label class="lb" for="myUrl">또는 링크</label><input id="myUrl" class="field" value="'+esc(mv.url)+'" placeholder="https://"><small class="my-tip">💡 홈페이지나 큰 파일은 드라이브에 올리고 <b>공유 링크</b>를 넣어주세요. 링크는 용량을 차지하지 않아요.</small></div>'+
       '<div class="fg full"><label class="lb" for="myDesc">한 줄 설명 (선택)</label><input id="myDesc" class="field" value="'+esc(mv.desc)+'" placeholder="언제 쓰는 자료인지"></div>'+
       '<div class="fg full"><label class="chk"><input id="myDoc" type="checkbox"'+(mv.doctor?' checked':'')+'> 원장님께 보여드려도 돼요 (제안서에 담기 가능)</label></div>'+
       '<div class="fg full"><div class="mine-note">'+(isOfficeAcct()?'✏️ 사무소 자료는 이 사무소명으로 로그인한 사람 모두가 보고 고칠 수 있어요. 개인 정보는 넣지 마세요. 관리자는 자료 이름을 볼 수 있습니다.':'✏️ 내 자료는 나만 볼 수 있어요. 다만 관리자는 자료 이름을 볼 수 있습니다.')+'</div></div></div>');
@@ -1193,7 +1193,8 @@ document.addEventListener('submit',async function(e){
       var mn=val('myName');if(!mn){say('이름을 넣어주세요.');render();return;}
       var mu=val('myUrl');if(mu&&!/^https?:\/\//i.test(mu)){say('링크는 https:// 로 시작해야 해요.');render();return;}
       var mfEl=document.getElementById('myFile'),mf=mfEl&&mfEl.files&&mfEl.files[0]||null,mold=S.edit?byId(S.edit):null;
-      if(mf&&mf.size>20*1024*1024){say('파일은 20MB까지 올릴 수 있어요.');render();return;}
+      if(mf&&mf.size>10*1024*1024){say('10MB가 넘는 파일은 구글 드라이브·사내 드라이브에 올린 뒤, 공유 링크를 \'링크\' 칸에 넣어주세요.');render();return;}
+      if(mf&&S.tools.filter(function(t){return t.owner===S.uid&&t.file&&(!mold||t.id!==mold.id);}).length>=10){say('파일은 10개까지 올릴 수 있어요. 안 쓰는 파일을 지우거나 링크로 올려주세요. (링크는 용량을 차지하지 않아요)');render();return;}
       if(!mf&&!mu&&!(mold&&mold.file)){say('파일이나 링크 중 하나는 넣어주세요.');render();return;}
       if(!mold&&S.tools.filter(function(t){return t.owner===S.uid;}).length>=30){say('내 자료는 30개까지 올릴 수 있어요. 안 쓰는 자료를 지워주세요.');render();return;}
       var fname=mf?mf.name:(mu?'':(mold&&mold.file)||'');
