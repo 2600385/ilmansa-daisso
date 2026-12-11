@@ -897,3 +897,4 @@ button.bk-pill{pointer-events:auto}
 .rot-hint{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(46,74,120,.92);color:#fff;font-size:13.5px;font-weight:600;box-shadow:0 8px 20px rgba(31,42,68,.18);animation:rotIn .3s ease-out;transition:opacity .3s}
 .rot-hint.out{opacity:0}
 @keyframes rotIn{from{opacity:0;transform:translate(-50%,-8px)}}
+.rot-hint{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));white-space:nowrap;font-size:13px}
