@@ -1042,7 +1042,7 @@ button.bk-pill{pointer-events:auto}
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='e0d7e31ce1';
+var BUILD='09d297f012';
 (function(){
 "use strict";
 
@@ -1535,10 +1535,10 @@ function vClinic(){
     if(mon.length){
       h+='<div class="steps empty preview"><span class="pv-tag">빠르게 제안할 수 있는 추천 구성입니다</span>'+mon.map(function(t,i){return '<div class="step"><span class="c">'+(i+1)+'</span><span class="lb">'+esc(cleanName(t.name))+'</span></div>';}).join('')+'</div>'+
         '<div class="cl-empty"><b>제안 바구니가 비어 있어요</b><span>이달의 주요 이슈가 포함된 추천 모드로 진행하거나, 거래처에 맞는 자료를 직접 담아보세요.</span>'+
-        '<div class="cl-btns"><button type="button" class="btn btn-line" data-act="useMonth">빠른 제안 모드로 진행</button><button type="button" class="btn btn-orange bounce" data-act="mode" data-v="prep">'+'자료 담으러 가기'.split('').map(function(c,i){return c===' '?'<i style="width:.3em"></i>':'<i style="animation-delay:'+(i*0.07)+'s">'+c+'</i>';}).join('')+'</button></div></div>';
+        '<div class="cl-btns"><button type="button" class="btn btn-line" data-act="useMonth">빠른 제안 모드로 진행</button><button type="button" class="btn btn-orange bounce" data-act="goPick">'+'자료 담으러 가기'.split('').map(function(c,i){return c===' '?'<i style="width:.3em"></i>':'<i style="animation-delay:'+(i*0.07)+'s">'+c+'</i>';}).join('')+'</button></div></div>';
     }else{
     h+='<div class="steps empty">'+[1,2,3].map(function(n){return '<div class="step"><span class="c">'+n+'</span></div>';}).join('')+'</div>'+
-      '<div class="cl-empty"><b>제안 바구니가 비어 있어요</b><span>\'제안서에 담기\'를 누르면 담은 순서대로 여기에 나옵니다.</span><button type="button" class="btn btn-orange" data-act="mode" data-v="prep">자료 담으러 가기</button></div>';
+      '<div class="cl-empty"><b>제안 바구니가 비어 있어요</b><span>\'제안서에 담기\'를 누르면 담은 순서대로 여기에 나옵니다.</span><button type="button" class="btn btn-orange" data-act="goPick">자료 담으러 가기</button></div>';
     }
     return h+'</div></div>';
   }
@@ -2056,6 +2056,7 @@ document.addEventListener('click',function(e){
   switch(act){
     case 'pcScale':S.pcOk=S.pcOk||{};S.pcOk[v]=1;break;
     case 'mode':S.mode=v;S.present=-1;S.basketOpen=false;window.scrollTo(0,0);break;
+    case 'goPick':S.mode='prep';S.present=-1;S.basketOpen=false;S.place='new';S.need='all';S.favOnly=false;S.q='';setTimeout(function(){var f=document.querySelector('.fgroup');if(f)window.scrollTo(0,f.getBoundingClientRect().top+window.scrollY-80);},30);break;
     case 'page':S.page=v;window.scrollTo(0,0);if(v==='admin')loadAdmin();break;
     case 'home':S.mode='prep';S.page='tools';S.present=-1;window.scrollTo(0,0);break;
     case 'logout':api.signOut();S.uid=null;S.me=null;S.basket=[];saveBasket();S.mode='prep';S.page='tools';S.stats=S.reqs=S.members=null;break;
