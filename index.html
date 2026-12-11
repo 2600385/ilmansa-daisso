@@ -961,13 +961,23 @@ button.bk-pill{pointer-events:auto}
  .bk-dock .dock-app span,.bk-dock .dock-app:hover span,.bk-dock .dock-app:focus-visible span{color:#8A97AB}
  .bk-dock .bk-pill span,.bk-dock .bk-pill:hover span,.bk-dock .bk-pill:focus-visible span{color:#9A8278}
 }
+/* PC: 더 투명하게, 접힌 상태 두 알약 높이 통일 */
+@media (min-width:641px){
+ .bk-dock .dock-app,.bk-dock .bk-pill{height:44px;box-sizing:border-box;padding-top:0;padding-bottom:0;background:rgba(255,255,255,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 4px 12px rgba(31,42,68,.05)}
+ .bk-dock .dock-app{padding-left:7px;padding-right:16px}
+ .bk-dock .bk-pill{padding-left:16px;padding-right:18px}
+ .bk-dock .dock-ico{width:30px;height:30px}
+ .bk-dock .dock-app b.lg,.bk-dock .bk-pill b.lg{font-size:14px}
+ .bk-dock .dock-app:hover{background:rgba(255,255,255,.92)}
+ .bk-dock .bk-pill:hover{background:rgba(255,247,242,.94)}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='0fc7d180c8';
+var BUILD='48e0f7975d';
 (function(){
 "use strict";
 
