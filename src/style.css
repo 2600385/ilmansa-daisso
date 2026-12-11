@@ -955,3 +955,4 @@ button.bk-pill{pointer-events:auto}
  .bk-dock .dock-app:hover{background:rgba(255,255,255,.92)}
  .bk-dock .bk-pill:hover{background:rgba(255,247,242,.94)}
 }
+@media (max-width:640px){.bk-dock .dock-app,.bk-dock .bk-pill{height:36px;box-sizing:border-box;padding-top:0;padding-bottom:0;background:rgba(255,255,255,.3)}.bk-dock .dock-app .sm,.bk-dock .bk-pill .sm{font-size:13px}}
