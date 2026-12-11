@@ -922,13 +922,22 @@ button.bk-pill{pointer-events:auto}
  .bk-dock .dock-app:hover .dock-ico,.bk-dock .bk-pill:hover i.lg{grid-row:1/3}
  @keyframes dkIn{from{opacity:0;transform:translateY(-3px)}}
 }
+/* 모바일 필터: 묶음당 두 줄 — 숫자 숨기고 더 촘촘하게 */
+@media (max-width:640px){
+ .fgroup{gap:4px;padding:8px 8px 9px}
+ .fgroup .tab,.fgroup.place .tab{min-height:32px;padding:0 9px;font-size:13px;gap:5px}
+ .fgroup .tab .n{display:none}
+ .tab .dot{width:5px;height:5px}
+ .tab svg{width:13px;height:13px}
+ .qk .q{padding:5px 11px;font-size:12px}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='19321b2f01';
+var BUILD='020fa1703b';
 (function(){
 "use strict";
 
