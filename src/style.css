@@ -898,3 +898,11 @@ button.bk-pill{pointer-events:auto}
 .rot-hint.out{opacity:0}
 @keyframes rotIn{from{opacity:0;transform:translate(-50%,-8px)}}
 .rot-hint{top:auto;bottom:calc(24px + env(safe-area-inset-bottom,0px));white-space:nowrap;font-size:13px}
+/* PC: 평소엔 이름만, 마우스를 올리면 설명이 펼쳐짐 */
+@media (min-width:641px) and (hover:hover){
+ .bk-dock .dock-app span,.bk-dock .bk-pill span{display:none}
+ .bk-dock .dock-app:hover span,.bk-dock .bk-pill:hover span,.bk-dock .dock-app:focus-visible span,.bk-dock .bk-pill:focus-visible span{display:block;animation:dkIn .2s ease-out}
+ .bk-dock .dock-ico,.bk-dock .bk-pill i.lg{grid-row:1}
+ .bk-dock .dock-app:hover .dock-ico,.bk-dock .bk-pill:hover i.lg{grid-row:1/3}
+ @keyframes dkIn{from{opacity:0;transform:translateY(-3px)}}
+}
