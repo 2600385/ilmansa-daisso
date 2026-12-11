@@ -916,3 +916,10 @@ button.bk-pill{pointer-events:auto}
  .qk .q{padding:5px 11px;font-size:12px}
 }
 @media (max-width:640px){.qk{width:auto;margin-left:0;padding:0;display:contents}.qk .q{min-height:32px;box-sizing:border-box}}
+/* PC: 설명은 알약 크기를 바꾸지 않고 왼쪽 말풍선으로 */
+@media (min-width:641px) and (hover:hover){
+ .bk-dock .dock-app,.bk-dock .bk-pill{position:relative;overflow:visible}
+ .bk-dock .dock-ico,.bk-dock .bk-pill i.lg,.bk-dock .dock-app:hover .dock-ico,.bk-dock .bk-pill:hover i.lg{grid-row:1}
+ .bk-dock .dock-app span,.bk-dock .bk-pill span,.bk-dock .dock-app:hover span,.bk-dock .bk-pill:hover span,.bk-dock .dock-app:focus-visible span,.bk-dock .bk-pill:focus-visible span{display:block;position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:7px 12px;border-radius:10px;background:rgba(46,74,120,.92);color:#fff;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;animation:none}
+ .bk-dock .dock-app:hover span,.bk-dock .bk-pill:hover span,.bk-dock .dock-app:focus-visible span,.bk-dock .bk-pill:focus-visible span{opacity:1}
+}
