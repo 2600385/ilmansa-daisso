@@ -956,3 +956,13 @@ button.bk-pill{pointer-events:auto}
  .bk-dock .bk-pill:hover{background:rgba(255,247,242,.94)}
 }
 @media (max-width:640px){.bk-dock .dock-app,.bk-dock .bk-pill{height:36px;box-sizing:border-box;padding-top:0;padding-bottom:0;background:rgba(255,255,255,.3)}.bk-dock .dock-app .sm,.bk-dock .bk-pill .sm{font-size:13px}}
+/* PC 최종2: 제안 바구니는 늘 펼친 상태, 휴대폰 설치는 접혀 있다가 올리면 바구니 폭까지 펼침. 더 투명하게 */
+@media (min-width:641px){
+ .bk-dock,.bk-dock.solo{width:max-content;align-items:stretch}
+ .bk-dock .dock-app,.bk-dock .bk-pill{height:44px;background:rgba(255,255,255,.22);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:none}
+ .bk-dock .bk-pill span{max-width:none;opacity:1;margin-left:0}
+ .bk-dock .bk-pill{border-color:rgba(231,185,166,.8)}
+ .bk-dock .dock-app{border-color:rgba(201,211,227,.9);justify-self:end;align-self:flex-end;max-width:150px;overflow:hidden;transition:max-width .35s ease,background .2s}
+ .bk-dock .dock-app:hover,.bk-dock .dock-app:focus-visible{max-width:100%;width:100%}
+ .bk-dock .dock-app:hover,.bk-dock .bk-pill:hover{background:rgba(255,255,255,.85)}
+}

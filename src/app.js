@@ -420,7 +420,7 @@ async function loadThumbs(list){
 /* 제안서: 담았을 때만 아래 막대로 나타남. ① 이름 ② 이름 … */
 function vBasketBar(){
   var n=S.basket.length,prev=S.bkLast==null?n:S.bkLast;S.bkLast=n;
-  var app=showInstall()?'<button type="button" class="dock-app" data-act="installHelp"><img src="/icons/icon-192.png" alt="" class="dock-ico"><b class="lg">휴대폰 앱 설치</b><b class="sm">📱 앱설치</b><span>필요한 자료, 모바일로 바로바로 찾아보세요 ›</span></button>':'';
+  var app=showInstall()?'<button type="button" class="dock-app" data-act="installHelp"><img src="/icons/icon-192.png" alt="" class="dock-ico"><b class="lg">휴대폰 설치</b><b class="sm">📱 앱설치</b><span>모바일로 바로바로 찾아보세요 ›</span></button>':'';
   if(!n)return '<div class="bk-dock">'+app+'<button type="button" class="bk-pill" data-act="mode" data-v="clinic" aria-label="제안서 화면으로"><i class="lg">'+I.bag+'</i><b class="lg">제안 바구니</b><b class="sm">🛍️ 제안</b><span>원장님께 보여드릴 자료를 담아보세요</span></button></div>';
   if(app)app='<div class="bk-dock solo">'+app+'</div>';
   var h=app+'<div class="basket-bar'+(prev===0?' open':'')+'"><div class="wrap"><div class="bk-line">'+
