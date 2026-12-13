@@ -1052,7 +1052,7 @@ button.bk-pill{pointer-events:auto}
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='aadf9d2c7f';
+var BUILD='8475082196';
 (function(){
 "use strict";
 
@@ -2049,9 +2049,12 @@ async function showPresent(i){
   var t=clinicList()[i];if(!t)return;
   rotHint();
   S.present=i;S.presentUrl='';S.presentBlocked=false;S.presentLoading=true;S.flipAnim=true;render();S.flipAnim=false;
-  if(FRAMES[t.id]){S.presentUrl=FRAMES[t.id].url;S.presentLoading=false;render();return;}
-  try{var u=(await openTool(t,true))||'';if(u&&!t.file&&!(await canFrame(u)))S.presentBlocked=true;S.presentUrl=u;}catch(e){fail(e);}
-  S.presentLoading=false;render();
+  if(FRAMES[t.id]){S.presentSeq=(S.presentSeq||0)+1;S.presentUrl=FRAMES[t.id].url;S.presentLoading=false;render();return;}
+  /* 앞 자료를 불러오는 사이 다른 번호를 누르면, 늦게 도착한 앞 자료가 지금 화면에 끼어들지 않게 */
+  var my=S.presentSeq=(S.presentSeq||0)+1,u='',bl=false;
+  try{u=(await openTool(t,true))||'';if(u&&!t.file&&!(await canFrame(u)))bl=true;}catch(e){if(my===S.presentSeq)fail(e);}
+  if(my!==S.presentSeq||S.present!==i)return;
+  S.presentUrl=u;S.presentBlocked=bl;S.presentLoading=false;render();
 }
 
 /* =====================================================================
