@@ -1036,13 +1036,15 @@ button.bk-pill{pointer-events:auto}
 .steps:not(.empty) .step:first-child .c{background:linear-gradient(145deg,#FFA041,#FF8A1F);border-color:#FF8F2A;color:#fff;box-shadow:0 0 0 3px #fff,0 0 16px 6px rgba(255,160,70,.45);animation:c1halo2 2.6s ease-in-out infinite}
 .steps:not(.empty) .step:first-child:hover .c{background:#FF8A1F;border-color:#FF8A1F}
 @keyframes c1halo2{0%,100%{box-shadow:0 0 0 3px #fff,0 0 12px 4px rgba(255,165,80,.38)}50%{box-shadow:0 0 0 3px #fff,0 0 24px 10px rgba(255,175,95,.6)}}
+.kk-med{background:#E6EDFA;color:#2D4A8A}
+.ctel .fax{display:block;margin-top:2px;font-size:12px;color:#8A97AB;font-weight:500;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='2a2e134ec9';
+var BUILD='14ac0ab391';
 (function(){
 "use strict";
 
@@ -1479,11 +1481,11 @@ function vBasketBar(){
   return h;
 }
 /* 문의처: 기관 꼬리표·필터·검색, 휴대폰에선 눌러서 전화 */
-var CGRP=[{id:'hira',l:'심평원',c:'kk-site'},{id:'nhis',l:'공단·복지부',c:'kk-notice'},{id:'chart',l:'차트사',c:'kk-brochure'},{id:'wc',l:'웰체크',c:'kk-tool'},{id:'etc',l:'기타',c:'kk-rp'}];
-function cgroup(c){var x=c.topic+' '+c.dept;return /차트/.test(x)?'chart':/웰체크/.test(x)?'wc':/공단|복지부/.test(x)?'nhis':/심평원/.test(x)?'hira':'etc';}
+var CGRP=[{id:'med',l:'의사회',c:'kk-med'},{id:'hira',l:'심평원',c:'kk-site'},{id:'nhis',l:'공단·복지부',c:'kk-notice'},{id:'chart',l:'차트사',c:'kk-brochure'},{id:'wc',l:'웰체크',c:'kk-tool'},{id:'etc',l:'기타',c:'kk-rp'}];
+function cgroup(c){var x=c.topic+' '+c.dept;return /의사회/.test(x)?'med':/차트/.test(x)?'chart':/웰체크/.test(x)?'wc':/공단|복지부/.test(x)?'nhis':/심평원/.test(x)?'hira':'etc';}
 function cMatch(c,q){return !q||nrm(c.topic+' '+c.dept+' '+c.tel+' '+CGRP.filter(function(g){return g.id===cgroup(c);})[0].l).indexOf(nrm(q))>=0;}
-function cRows(list){return list.map(function(c){var g=CGRP.filter(function(x){return x.id===cgroup(c);})[0],tel=String(c.tel||'');
-  return '<tr><td><span class="tag '+g.c+'">'+g.l+'</span></td><td style="font-weight:700">'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td class="ctel"><a href="tel:'+esc(tel.replace(/[^0-9+]/g,''))+'">'+esc(tel)+'</a></td></tr>';}).join('');}
+function cRows(list){return list.map(function(c){var g=CGRP.filter(function(x){return x.id===cgroup(c);})[0],tel=String(c.tel||''),pp=tel.split(/\s*[\/(]?\s*팩스\s*/),main=pp[0].trim(),fax=(pp[1]||'').replace(/\)\s*$/,'').trim(),num=(main.match(/\+?\d[\d-]{5,}\d/)||[main])[0];
+  return '<tr><td><span class="tag '+g.c+'">'+g.l+'</span></td><td style="font-weight:700">'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td class="ctel"><a href="tel:'+esc(num.replace(/[^0-9+]/g,''))+'">'+esc(main)+'</a>'+(fax?'<span class="fax">팩스 '+esc(fax)+'</span>':'')+'</td></tr>';}).join('');}
 function vContacts(){
   var q=S.q.trim().toLowerCase(),cg=S.cgrp||'all';
   var base=S.contacts.filter(function(c){return !c.owner&&inPlace(c,S.place)&&cMatch(c,q);});

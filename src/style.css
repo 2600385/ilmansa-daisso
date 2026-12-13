@@ -1020,3 +1020,5 @@ button.bk-pill{pointer-events:auto}
 .steps:not(.empty) .step:first-child .c{background:linear-gradient(145deg,#FFA041,#FF8A1F);border-color:#FF8F2A;color:#fff;box-shadow:0 0 0 3px #fff,0 0 16px 6px rgba(255,160,70,.45);animation:c1halo2 2.6s ease-in-out infinite}
 .steps:not(.empty) .step:first-child:hover .c{background:#FF8A1F;border-color:#FF8A1F}
 @keyframes c1halo2{0%,100%{box-shadow:0 0 0 3px #fff,0 0 12px 4px rgba(255,165,80,.38)}50%{box-shadow:0 0 0 3px #fff,0 0 24px 10px rgba(255,175,95,.6)}}
+.kk-med{background:#E6EDFA;color:#2D4A8A}
+.ctel .fax{display:block;margin-top:2px;font-size:12px;color:#8A97AB;font-weight:500;white-space:nowrap}
