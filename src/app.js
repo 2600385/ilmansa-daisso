@@ -434,8 +434,8 @@ function vBasketBar(){
   return h;
 }
 /* 문의처: 기관 꼬리표·필터·검색, 휴대폰에선 눌러서 전화 */
-var CGRP=[{id:'med',l:'의사회',c:'kk-med'},{id:'hira',l:'심평원',c:'kk-site'},{id:'nhis',l:'공단·복지부',c:'kk-notice'},{id:'chart',l:'차트사',c:'kk-brochure'},{id:'wc',l:'웰체크',c:'kk-tool'},{id:'etc',l:'기타',c:'kk-rp'}];
-function cgroup(c){var x=c.topic+' '+c.dept;return /의사회/.test(x)?'med':/차트/.test(x)?'chart':/웰체크/.test(x)?'wc':/공단|복지부/.test(x)?'nhis':/심평원/.test(x)?'hira':'etc';}
+var CGRP=[{id:'med',l:'의사회',c:'kk-med'},{id:'hira',l:'심평원',c:'kk-site'},{id:'staff',l:'인력신고',c:'kk-staff'},{id:'nhis',l:'공단·복지부',c:'kk-notice'},{id:'chart',l:'차트사',c:'kk-brochure'},{id:'wc',l:'웰체크',c:'kk-tool'},{id:'etc',l:'기타',c:'kk-rp'}];
+function cgroup(c){var x=c.topic+' '+c.dept;return /^인력신고/.test(c.topic)?'staff':/의사회/.test(x)?'med':/차트/.test(x)?'chart':/웰체크/.test(x)?'wc':/공단|복지부/.test(x)?'nhis':/심평원/.test(x)?'hira':'etc';}
 function cMatch(c,q){return !q||nrm(c.topic+' '+c.dept+' '+c.tel+' '+CGRP.filter(function(g){return g.id===cgroup(c);})[0].l).indexOf(nrm(q))>=0;}
 function cRows(list){return list.map(function(c){var g=CGRP.filter(function(x){return x.id===cgroup(c);})[0],tel=String(c.tel||''),pp=tel.split(/\s*[\/(]?\s*팩스\s*/),main=pp[0].trim(),fax=(pp[1]||'').replace(/\)\s*$/,'').trim(),num=(main.match(/\+?\d[\d-]{5,}\d/)||[main])[0];
   return '<tr><td><span class="tag '+g.c+'">'+g.l+'</span></td><td style="font-weight:700">'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td class="ctel"><a href="tel:'+esc(num.replace(/[^0-9+]/g,''))+'">'+esc(main)+'</a>'+(fax?'<span class="fax">팩스 '+esc(fax)+'</span>':'')+'</td></tr>';}).join('');}

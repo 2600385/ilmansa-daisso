@@ -1038,13 +1038,14 @@ button.bk-pill{pointer-events:auto}
 @keyframes c1halo2{0%,100%{box-shadow:0 0 0 3px #fff,0 0 12px 4px rgba(255,165,80,.38)}50%{box-shadow:0 0 0 3px #fff,0 0 24px 10px rgba(255,175,95,.6)}}
 .kk-med{background:#E6EDFA;color:#2D4A8A}
 .ctel .fax{display:block;margin-top:2px;font-size:12px;color:#8A97AB;font-weight:500;white-space:nowrap}
+.kk-staff{background:#E7F3F1;color:#1F6B5E}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='14ac0ab391';
+var BUILD='a4727f3e65';
 (function(){
 "use strict";
 
@@ -1481,8 +1482,8 @@ function vBasketBar(){
   return h;
 }
 /* 문의처: 기관 꼬리표·필터·검색, 휴대폰에선 눌러서 전화 */
-var CGRP=[{id:'med',l:'의사회',c:'kk-med'},{id:'hira',l:'심평원',c:'kk-site'},{id:'nhis',l:'공단·복지부',c:'kk-notice'},{id:'chart',l:'차트사',c:'kk-brochure'},{id:'wc',l:'웰체크',c:'kk-tool'},{id:'etc',l:'기타',c:'kk-rp'}];
-function cgroup(c){var x=c.topic+' '+c.dept;return /의사회/.test(x)?'med':/차트/.test(x)?'chart':/웰체크/.test(x)?'wc':/공단|복지부/.test(x)?'nhis':/심평원/.test(x)?'hira':'etc';}
+var CGRP=[{id:'med',l:'의사회',c:'kk-med'},{id:'hira',l:'심평원',c:'kk-site'},{id:'staff',l:'인력신고',c:'kk-staff'},{id:'nhis',l:'공단·복지부',c:'kk-notice'},{id:'chart',l:'차트사',c:'kk-brochure'},{id:'wc',l:'웰체크',c:'kk-tool'},{id:'etc',l:'기타',c:'kk-rp'}];
+function cgroup(c){var x=c.topic+' '+c.dept;return /^인력신고/.test(c.topic)?'staff':/의사회/.test(x)?'med':/차트/.test(x)?'chart':/웰체크/.test(x)?'wc':/공단|복지부/.test(x)?'nhis':/심평원/.test(x)?'hira':'etc';}
 function cMatch(c,q){return !q||nrm(c.topic+' '+c.dept+' '+c.tel+' '+CGRP.filter(function(g){return g.id===cgroup(c);})[0].l).indexOf(nrm(q))>=0;}
 function cRows(list){return list.map(function(c){var g=CGRP.filter(function(x){return x.id===cgroup(c);})[0],tel=String(c.tel||''),pp=tel.split(/\s*[\/(]?\s*팩스\s*/),main=pp[0].trim(),fax=(pp[1]||'').replace(/\)\s*$/,'').trim(),num=(main.match(/\+?\d[\d-]{5,}\d/)||[main])[0];
   return '<tr><td><span class="tag '+g.c+'">'+g.l+'</span></td><td style="font-weight:700">'+esc(c.topic)+'</td><td>'+esc(c.dept)+'</td><td class="ctel"><a href="tel:'+esc(num.replace(/[^0-9+]/g,''))+'">'+esc(main)+'</a>'+(fax?'<span class="fax">팩스 '+esc(fax)+'</span>':'')+'</td></tr>';}).join('');}
