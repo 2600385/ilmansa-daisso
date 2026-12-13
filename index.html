@@ -1064,7 +1064,7 @@ button.bk-pill{pointer-events:auto}
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='5aa1701d37';
+var BUILD='dd02625236';
 (function(){
 "use strict";
 
@@ -1849,8 +1849,7 @@ function vModal(){
       '<div class="inst-foot"><p class="tip">💡 아이콘이 예전 그대로면 지우고 다시 추가해 보세요.</p><button type="button" class="btn btn-primary" data-act="closeModal">확인</button></div></div></div>';
   }
   if(m==='req'){
-    return modalWrap('reqForm','툴 요청하기','<p class="muted" style="margin:0;font-size:14px">요청은 사무소 단위로만 모아 봅니다. 이름은 관리자에게 보이지 않아요.</p>'+
-      '<div class="fg"><label class="lb" for="reqText">어떤 툴이나 자료가 필요한가요?</label><textarea id="reqText" class="field" maxlength="1000" placeholder="예: 투석 환자가 많은 의원에 보여줄 수익 계산"></textarea></div>'+
+    return modalWrap('reqForm','툴 요청하기','<div class="fg"><label class="lb" for="reqText">어떤 툴이나 자료가 필요한가요?<span style="display:block;margin-top:4px;font-size:14px;font-weight:500;color:#6B778C">쓰고 계신 툴은 공유해 주시면 반영하겠습니다.</span></label><textarea id="reqText" class="field" maxlength="1000" placeholder="예: 투석 환자가 많은 의원에 보여줄 수익 계산&#10;쓰고 계신 툴은 링크나 파일 위치를 적어주세요"></textarea></div>'+
       '<div class="fg"><label class="lb" for="reqArea">어디 갈 때 쓰나요?</label><select id="reqArea" class="field">'+PLACES.filter(function(p){return p.id!=='all';}).map(function(a){return '<option value="'+a.id+'">'+a.label+'</option>';}).join('')+'</select></div>');
   }
   if(m==='print'){
