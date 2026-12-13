@@ -1260,11 +1260,22 @@ document.addEventListener('submit',async function(e){
   S.boot=false;render();
 })();
 /* 홈 화면 앱은 다시 열어도 예전 화면이 남아 있어서, 다시 볼 때 새 버전이 있으면 자동으로 새로고침 */
-(function(){var last=0;
-  function check(){if(document.visibilityState!=='visible')return;var now=Date.now();if(now-last<10000)return;last=now;
+(function(){var last=0,hidAt=0,newB=null,closed=null;
+  /* 켜둔 채 새 버전 → 위쪽 안내 / 껐다 켜거나 오래 비웠다 돌아오면 → 조용히 자동 새로고침 */
+  function bar(){var el=document.getElementById('updBar'),want=newB&&newB!==closed&&S.uid&&S.mode!=='clinic';
+    if(!want){if(el)el.remove();return;}
+    if(!el){el=document.createElement('div');el.id='updBar';el.className='upd';el.setAttribute('role','status');
+      el.innerHTML='<span>💡 새 버전이 나왔어요</span><button type="button" class="rf">새로고침</button><button type="button" class="x" aria-label="닫기">✕</button>';
+      el.querySelector('.rf').onclick=function(){location.reload();};el.querySelector('.x').onclick=function(){closed=newB;bar();};document.body.appendChild(el);}
+    var h=document.querySelector('header.top');el.style.top=((h?Math.max(0,h.getBoundingClientRect().bottom):0)+12)+'px';}
+  function check(auto){if(document.visibilityState!=='visible')return;var now=Date.now();if(now-last<10000)return;last=now;
     fetch('/?bv='+now,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-      var m=t.match(/var BUILD='(\w+)'/);if(m&&typeof BUILD!=='undefined'&&m[1]!==BUILD&&S.mode!=='clinic'){var k='daisso_rl_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){return;}location.reload();}
+      var m=t.match(/var BUILD='(\w+)'/);if(!m||typeof BUILD==='undefined'||m[1]===BUILD)return;
+      if(auto&&S.mode!=='clinic'){var k='daisso_rl_'+m[1],ok=false;try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');ok=true;}}catch(e){}if(ok){location.reload();return;}}
+      newB=m[1];bar();
     }).catch(function(){});}
-  document.addEventListener('visibilitychange',check);window.addEventListener('focus',check);window.addEventListener('pageshow',check);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){hidAt=Date.now();return;}check(hidAt>0&&Date.now()-hidAt>=10*60*1000);hidAt=0;});
+  window.addEventListener('pageshow',function(){check(true);});window.addEventListener('focus',function(){check(false);});
+  setInterval(function(){check(false);},5*60*1000);setInterval(bar,1500);window.addEventListener('scroll',bar,{passive:true});
 })();
 })();

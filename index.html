@@ -1039,13 +1039,20 @@ button.bk-pill{pointer-events:auto}
 .kk-med{background:#E6EDFA;color:#2D4A8A}
 .ctel .fax{display:block;margin-top:2px;font-size:12px;color:#8A97AB;font-weight:500;white-space:nowrap}
 .kk-staff{background:#E7F3F1;color:#1F6B5E}
+/* 새 버전 안내 */
+.upd{position:fixed;z-index:70;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);background:#fff;border:1.5px solid #D9CCF5;color:#2E3A55;border-radius:999px;padding:6px 6px 6px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 22px rgba(91,63,160,.12);white-space:nowrap;animation:updIn .3s ease}
+.upd .rf{background:#F1ECFD;color:#5B3FA0;border:0;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer}
+.upd .rf:hover{background:#E6DDFB}
+.upd .x{background:none;border:0;color:#A99BD0;font-size:15px;padding:0 8px;cursor:pointer}
+@keyframes updIn{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:640px){.upd{font-size:13px;padding-left:14px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='78500598be';
+var BUILD='aadf9d2c7f';
 (function(){
 "use strict";
 
@@ -2308,12 +2315,23 @@ document.addEventListener('submit',async function(e){
   S.boot=false;render();
 })();
 /* 홈 화면 앱은 다시 열어도 예전 화면이 남아 있어서, 다시 볼 때 새 버전이 있으면 자동으로 새로고침 */
-(function(){var last=0;
-  function check(){if(document.visibilityState!=='visible')return;var now=Date.now();if(now-last<10000)return;last=now;
+(function(){var last=0,hidAt=0,newB=null,closed=null;
+  /* 켜둔 채 새 버전 → 위쪽 안내 / 껐다 켜거나 오래 비웠다 돌아오면 → 조용히 자동 새로고침 */
+  function bar(){var el=document.getElementById('updBar'),want=newB&&newB!==closed&&S.uid&&S.mode!=='clinic';
+    if(!want){if(el)el.remove();return;}
+    if(!el){el=document.createElement('div');el.id='updBar';el.className='upd';el.setAttribute('role','status');
+      el.innerHTML='<span>💡 새 버전이 나왔어요</span><button type="button" class="rf">새로고침</button><button type="button" class="x" aria-label="닫기">✕</button>';
+      el.querySelector('.rf').onclick=function(){location.reload();};el.querySelector('.x').onclick=function(){closed=newB;bar();};document.body.appendChild(el);}
+    var h=document.querySelector('header.top');el.style.top=((h?Math.max(0,h.getBoundingClientRect().bottom):0)+12)+'px';}
+  function check(auto){if(document.visibilityState!=='visible')return;var now=Date.now();if(now-last<10000)return;last=now;
     fetch('/?bv='+now,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){
-      var m=t.match(/var BUILD='(\w+)'/);if(m&&typeof BUILD!=='undefined'&&m[1]!==BUILD&&S.mode!=='clinic'){var k='daisso_rl_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){return;}location.reload();}
+      var m=t.match(/var BUILD='(\w+)'/);if(!m||typeof BUILD==='undefined'||m[1]===BUILD)return;
+      if(auto&&S.mode!=='clinic'){var k='daisso_rl_'+m[1],ok=false;try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');ok=true;}}catch(e){}if(ok){location.reload();return;}}
+      newB=m[1];bar();
     }).catch(function(){});}
-  document.addEventListener('visibilitychange',check);window.addEventListener('focus',check);window.addEventListener('pageshow',check);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){hidAt=Date.now();return;}check(hidAt>0&&Date.now()-hidAt>=10*60*1000);hidAt=0;});
+  window.addEventListener('pageshow',function(){check(true);});window.addEventListener('focus',function(){check(false);});
+  setInterval(function(){check(false);},5*60*1000);setInterval(bar,1500);window.addEventListener('scroll',bar,{passive:true});
 })();
 })();
 </script>
