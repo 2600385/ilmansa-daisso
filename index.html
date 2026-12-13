@@ -1046,13 +1046,22 @@ button.bk-pill{pointer-events:auto}
 .upd .x{background:none;border:0;color:#A99BD0;font-size:15px;padding:0 8px;cursor:pointer}
 @keyframes updIn{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-width:640px){.upd{font-size:13px;padding-left:14px}}
+/* 제안서 보기: 왼쪽 목록을 번호 + 작은 이름 2줄로 좁게 (전체 이름은 마우스 올리면) */
+@media (min-width:641px){
+ .rail{width:92px;padding:16px 0;align-items:stretch}
+ .rail-i{flex-direction:column;justify-content:flex-start;align-items:center;gap:6px;min-height:0;padding:8px 6px 14px;text-align:center}
+ .rail-i::before{left:50%;transform:translateX(-1px)}
+ .rail-i:first-child::before{top:26px}.rail-i:last-child::before{bottom:auto;height:26px}
+ .rail-i .rl{font-size:11px;line-height:1.3;color:#8A97AB;background:var(--surface);position:relative;z-index:1;padding:0 2px;-webkit-line-clamp:2}
+ .rail-i.on .rl{color:var(--ink);font-weight:700}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='8475082196';
+var BUILD='9496a32152';
 (function(){
 "use strict";
 
@@ -1569,7 +1578,7 @@ function vClinic(){
       '<button type="button" class="btn btn-primary" data-act="next"'+(i===list.length-1?' disabled':'')+'>다음</button>'+
       '<button type="button" class="icon-btn" data-act="closePresent" aria-label="닫기">'+I.x+'</button></div></div></div>';
     h+='<div class="pv"><nav class="rail" aria-label="제안 순서">';
-    list.forEach(function(x,j){h+='<button type="button" class="rail-i'+(j===i?' on':'')+'" data-act="jump" data-v="'+j+'" aria-current="'+(j===i?'step':'false')+'"><span class="rn">'+(j+1)+'</span><span class="rl">'+esc(cleanName(x.name))+'</span></button>';});
+    list.forEach(function(x,j){h+='<button type="button" class="rail-i'+(j===i?' on':'')+'" title="'+esc(cleanName(x.name))+'" data-act="jump" data-v="'+j+'" aria-current="'+(j===i?'step':'false')+'"><span class="rn">'+(j+1)+'</span><span class="rl">'+esc(cleanName(x.name))+'</span></button>';});
     h+='</nav><div class="page-turn '+(S.flip==='prev'?'from-r':'from-l')+(S.flipAnim?' anim':'')+'">';
     if(S.presentUrl&&S.presentBlocked){h+='<div class="present-body"><div class="present-ph blocked"><b style="font-size:22px;color:var(--navy)">'+esc(cleanName(t.name))+'</b>'+
       '<span class="muted">이 사이트는 다른 화면 안에서 열리지 않게 되어 있어요.<br>새 창으로 열어 보여주세요.</span>'+
