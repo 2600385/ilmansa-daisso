@@ -373,7 +373,8 @@ function vCard(t){
   return h+'</article>';
 }
 /* 브로셔 갤러리: 이미지로 올린 브로셔는 포스터 미리보기 */
-var THUMB={},thumbBusy=false;
+var THUMB={};
+var COVERS={'1793283123722-_-_1_.pdf':1,'1795228560401-godang_card_news.pdf':1}; /* 표지 이미지(.cover.jpg)를 따로 올려둔 PDF만 — 나머지는 없는 파일을 찾느라 시간 쓰지 않게 */
 /* 미리보기 가능한 파일: 이미지 + PDF(첫 장을 그림으로 그려서 보여줌) */
 function isImg(t){return !!(t.file&&/\.(png|jpe?g|webp|gif|pdf)$/i.test(t.file));}
 var ZOOMS={};
@@ -409,13 +410,20 @@ function cThumb(t){
   if(THUMB[t.file]===undefined&&LIVE)setTimeout(function(){loadThumbs([t]);},0);
   return '<button type="button" class="cthumb" data-act="zoom" data-v="'+t.id+'" aria-label="'+esc(t.name)+' 크게 보기">'+(THUMB[t.file]?'<img src="'+esc(THUMB[t.file])+'" alt="" loading="lazy"><span class="zoom">크게 보기</span>':'<span class="pv-ph">불러오는 중…</span>')+'</button>';
 }
-async function loadThumbs(list){
-  if(thumbBusy)return;thumbBusy=true;
-  for(var i=0;i<list.length;i++){var f=list[i].file;if(THUMB[f])continue;
-    var cov=null;if(/\.pdf$/i.test(f)){try{var cu=await api.fileUrl(f+'.cover.jpg');var cr=await fetch(cu);if(cr.ok)cov=URL.createObjectURL(await cr.blob());}catch(e){}} /* 따로 올린 표지 이미지가 있으면 그걸 미리보기로 */
-    try{var u=await api.fileUrl(f);THUMB[f]=/\.pdf$/i.test(f)?await pdfThumb(u,f,cov):URL.createObjectURL(await (await fetch(u)).blob()); /* 서명 주소는 1시간 뒤 만료 → 내려받아 두고 씀 */}catch(e){THUMB[f]=''; }}
-  thumbBusy=false;var r=document.getElementById('results');if(r){r.innerHTML=vResults();stripFx();}
+var thumbQ=[],thumbRun=0,thumbTry={};
+async function thumbOne(f){
+  var cov=null;if(/\.pdf$/i.test(f)&&COVERS[f]){try{var cu=await api.fileUrl(f+'.cover.jpg');var cr=await fetch(cu);if(cr.ok)cov=URL.createObjectURL(await cr.blob());}catch(e){}} /* 따로 올린 표지 이미지가 있으면 그걸 미리보기로 */
+  var u=await api.fileUrl(f);return /\.pdf$/i.test(f)?await pdfThumb(u,f,cov):URL.createObjectURL(await (await fetch(u)).blob()); /* 서명 주소는 1시간 뒤 만료 → 내려받아 두고 씀 */
 }
+function loadThumbs(list){ /* 4개씩 동시에, 실패하면 한 번 더 시도 */
+  list.forEach(function(t){var f=t.file;if(THUMB[f]===undefined&&thumbQ.indexOf(f)<0){THUMB[f]=undefined;thumbQ.push(f);}});
+  while(thumbRun<4&&thumbQ.length){thumbRun++;(async function(){
+    while(thumbQ.length){var f=thumbQ.shift();
+      try{THUMB[f]=await thumbOne(f);}catch(e){thumbTry[f]=(thumbTry[f]||0)+1;if(thumbTry[f]<2)thumbQ.push(f);else THUMB[f]='';}
+      thumbPaint();}
+    thumbRun--;})();}
+}
+var thumbT=0;function thumbPaint(){clearTimeout(thumbT);thumbT=setTimeout(function(){var r=document.getElementById('results');if(r){var y=window.scrollY;r.innerHTML=vResults();stripFx();window.scrollTo(0,y);}},250);}
 /* 제안서: 담았을 때만 아래 막대로 나타남. ① 이름 ② 이름 … */
 function vBasketBar(){
   var n=S.basket.length,prev=S.bkLast==null?n:S.bkLast;S.bkLast=n;
