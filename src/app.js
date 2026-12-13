@@ -286,7 +286,7 @@ function vTools(){
   h+='</div></div>';
   h+='<div id="results" class="results">'+vResults()+'</div>';
   h+='</section>';
-  h+='<section class="req"><div><div style="font-weight:700">찾는 툴이 없나요? <span style="font-size:13px;font-weight:500;color:#9AA5B5;margin-left:6px">· 담당 이혜선 CM</span></div><div class="muted" style="font-size:14px">필요한 툴이나 자료를 요청해 주세요. 검토해서 올려드릴게요.</div></div>'+
+  h+='<section class="req"><div><div style="font-weight:700">찾는 툴이 없나요? <span style="font-size:13px;font-weight:500;color:#9AA5B5;margin-left:6px">· 담당 이혜선 CM</span></div><div class="muted" style="font-size:14px">필요한 자료를 요청하거나, 쓰고 계신 툴을 공유해 주시면 반영할게요 <svg class="hsmile" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 2.6c5.2.2 9.3 4.3 9.1 9.6-.2 5.1-4.4 9.4-9.7 9.2-5.2-.3-9.1-4.6-8.9-9.7.3-5.3 4.3-9.3 9.5-9.1z"/><path d="M8.6 9.3v.9M15.2 9.1v1"/><path d="M7.6 14.1c1.3 2.3 3.2 3.2 5.1 3 1.7-.2 3.1-1.2 4-3.1"/></svg></div></div>'+
      '<button type="button" class="btn btn-primary" data-act="openReq">툴 요청하기</button></section>';
   if(false)h+='<button type="button" class="inst-card" data-act="installHelp"><span class="inst-ic" aria-hidden="true">📱</span><span><b>휴대폰에 앱처럼 설치하기</b><small>휴대폰에 앱 설치해두면 필요한 자료를 빠르게 찾을 수 있습니다.</small></span><span class="x">방법 보기 ›</span></button>';
   h+='</div>';
