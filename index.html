@@ -1071,7 +1071,7 @@ button.bk-pill{pointer-events:auto}
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var BUILD='db0a9178f0';
+var BUILD='9eaf4112db';
 (function(){
 "use strict";
 
@@ -1114,7 +1114,7 @@ var OFFICE_IDS={"남부1":"ofc01","남부2":"ofc02","남부3":"ofc03","동부1":
 function isOfficeAcct(){return !!(S.me&&/^ofc\d+$/.test(S.me.emp_no||''));}
 function mailId(v){return String(v||'').trim().split('@')[0].toLowerCase().replace(/[^a-z0-9]/g,'');} /* 회사 이메일 아이디 → 로그인 아이디 (밑줄·점은 빼고 씀: ny_jo → nyjo) */
 function normEmp(v){v=String(v||'').trim();if(/@/.test(v))return mailId(v);var ov=v.replace(/\s|사무소/g,'');if(OFFICE_IDS[ov])return OFFICE_IDS[ov];var d=v.replace(/\D/g,'');return (d.length>7&&d===v.replace(/[\s-]/g,''))?d.slice(-7):v;}
-function meTitle(){var m=S.me||{},n=String(m.name||'').trim();if(!n)return '';if(/(팀장|소장|CM)$/.test(n))return n+' ';return n+(m.division==='신사업전략'?' CM ':' ');} /* 신사업전략 → OOO CM님, 팀장·소장은 이름에 붙여 등록 */
+function meTitle(){var m=S.me||{},n=String(m.name||'').trim();if(!n)return '';if(/(팀장|소장|CM)$/.test(n))return n;return n+(m.division==='신사업전략'?' CM':' ');} /* 신사업전략 → OOO CM님, 팀장·소장은 이름에 붙여 등록 */
 function mrPw(emp){return 'daisso-'+String(emp||'').trim().toLowerCase();}
 var KIND={tool:'웹툴',site:'URL',brochure:'브로셔',notice:'공문',edu:'교육자료'};
 /* 자료 형태는 따로 고르지 않고 정해짐: 파일이면 PDF·이미지, 주소면 웹툴(tool)·URL(그 밖) */
