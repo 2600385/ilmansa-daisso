@@ -231,7 +231,7 @@ function vLogin(){
     '<div class="lg-head">'+
       '<h1 class="logo" aria-label="일만사 다있소">'+logo()+'</h1><div class="rainbow" aria-hidden="true"></div>'+
       '<p class="lg-tag"><span class="hl">툴</span> 찾느라 <span class="hl">툴툴</span>대던 날은 이제 끝!</p></div>'+
-    '<div class="fg lg-field"><label class="lb" for="empId">사번 또는 사무소명</label><div class="emp-wrap"><input id="empId" class="field" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="사번 또는 사무소명(예: 경인1)"></div><p class="lg-hint">사번 로그인이 안 되면 이메일 앞부분 입력 <span style="white-space:nowrap">(예: <b>bear</b>@daewoong.co.kr)</span></p></div>'+
+    '<div class="fg lg-field"><label class="lb" for="empId">사번 또는 사무소명</label><div class="emp-wrap"><input id="empId" class="field" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="사번 또는 사무소명(예: 경인1)"></div><p class="lg-hint">사번 로그인이 안 되면 이메일 앞부분 입력 <span style="white-space:nowrap">(예: <b>bear1004</b>@daewoong.co.kr)</span></p></div>'+
     '<label class="chk"><input id="keep" type="checkbox" checked> 자동로그인</label>'+
     (LIVE?'':'<label class="chk"><input id="asAdmin" type="checkbox"> 관리자 화면까지 미리보기 <span class="preview-flag">미리보기 전용</span></label>')+
     (S.loginErr?'<div role="alert" style="color:var(--warn);font-size:14px;font-weight:700;text-align:center">'+esc(S.loginErr)+'</div>':'')+
